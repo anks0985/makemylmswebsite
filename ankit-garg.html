@@ -105,6 +105,12 @@
     .ag .hero .lead { font-size: 19px; max-width: 700px; margin-top: 20px; color: #e8e5f5; }
     .ag .btns { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
     .ag .btns a { display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid #fff; color: #fff; }
+    .ag .btns { align-items: center; }
+    .ag .btns a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+    .ag .btns svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+    .ag .btns svg path { fill: currentColor; }
+    .ag .btns a.ico { width: 50px; height: 50px; padding: 0; border-radius: 50%; }
+    .ag .btns a:focus-visible { outline: 3px solid #f3b6d6; outline-offset: 3px; }
     .ag .btns a.main { background: #fff; color: #2b215f; }
     .ag .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding: 36px 0; border-bottom: 1px solid #e2dfee; }
     .ag .facts dt { font-size: 34px; line-height: 1.2; font-weight: 700; color: #a5197f; }
@@ -123,7 +129,7 @@
     .ag .end { margin-top: 56px; margin-bottom: 40px; padding: 40px 0; background: #f4f2fa; }
     .ag .end .btns a { border-color: #2b215f; color: #2b215f; }
     .ag .end .btns a.main { background: #2b215f; color: #fff; }
-    @media (max-width: 700px) { .ag .hero .face { width: 120px; height: 120px; } .ag .hero { padding: 110px 0 40px; } .ag .hero h1 { font-size: 31px; } .ag .hero .lead { font-size: 17px; } .ag .facts { grid-template-columns: 1fr 1fr; gap: 24px; } .ag .work { grid-template-columns: 1fr; gap: 24px; } .ag h2 { font-size: 25px; } .ag .career li { grid-template-columns: 1fr; gap: 0; } }
+    @media (max-width: 700px) { .ag .btns { flex-wrap: nowrap; gap: 8px; } .ag .btns a.main { padding: 10px 12px; gap: 8px; font-size: 15px; white-space: nowrap; } .ag .btns a.ico { width: 44px; height: 44px; flex: none; } .ag .hero .face { width: 120px; height: 120px; } .ag .hero { padding: 110px 0 40px; } .ag .hero h1 { font-size: 31px; } .ag .hero .lead { font-size: 17px; } .ag .facts { grid-template-columns: 1fr 1fr; gap: 24px; } .ag .work { grid-template-columns: 1fr; gap: 24px; } .ag h2 { font-size: 25px; } .ag .career li { grid-template-columns: 1fr; gap: 0; } }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16722568718"></script>
   <script>
@@ -193,7 +199,11 @@
         <img class="face" src="assets/images/ankit-garg.jpg" alt="Portrait of Ankit Garg, EdTech and LMS consultant and founder of Make My LMS, in a green blazer and white shirt." width="599" height="601">
         <h1><span class="name">Ankit Garg</span> 20 years of making learning technology work at scale</h1>
         <p class="lead">I am an EdTech leader and consultant. I have delivered more than 15 LMS implementations, led teams of over 100 people, and built more than 20 AI apps and automations for organisations in India and abroad.</p>
-        <div class="btns"><a class="main" href="https://www.linkedin.com/in/ankitgarg3/" rel="me">Connect on LinkedIn</a><a href="https://www.instagram.com/anks0985/" rel="me">Instagram</a></div>
+        <div class="btns">
+          <a class="main" href="https://www.linkedin.com/in/ankitgarg3/" rel="me"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"> <path d="m23.994 24v-.001h.006v-8.802c0-4.306-.927-7.623-5.961-7.623-2.42 0-4.044 1.328-4.707 2.587h-.07v-2.185h-4.773v16.023h4.97v-7.934c0-2.089.396-4.109 2.983-4.109 2.549 0 2.587 2.384 2.587 4.243v7.801z" /> <path d="m.396 7.977h4.976v16.023h-4.976z" /> <path d="m2.882 0c-1.591 0-2.882 1.291-2.882 2.882s1.291 2.909 2.882 2.909 2.882-1.318 2.882-2.909c-.001-1.591-1.292-2.882-2.882-2.882z" /> </svg>Connect on LinkedIn</a>
+          <a class="ico" href="https://www.instagram.com/anks0985/" rel="me" aria-label="Ankit Garg on Instagram" title="Instagram"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"> <path d="M352,0H160C71.648,0,0,71.648,0,160v192c0,88.352,71.648,160,160,160h192c88.352,0,160-71.648,160-160V160C512,71.648,440.352,0,352,0z M464,352c0,61.76-50.24,112-112,112H160c-61.76,0-112-50.24-112-112V160C48,98.24,98.24,48,160,48h192c61.76,0,112,50.24,112,112V352z" /> <path d="M256,128c-70.688,0-128,57.312-128,128s57.312,128,128,128s128-57.312,128-128S326.688,128,256,128z M256,336c-44.096,0-80-35.904-80-80c0-44.128,35.904-80,80-80s80,35.872,80,80C336,300.096,300.096,336,256,336z" /> <circle cx="393.6" cy="118.4" r="17.056" /> </svg></a>
+          <a class="ico" href="https://twitter.com/anks0985" rel="me" aria-label="Ankit Garg on X" title="X"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
       </div></div>
       <div class="in">
         <dl class="facts">
@@ -256,7 +266,11 @@
       <div class="end"><div class="in">
         <h2>Let's build something that works</h2>
         <p>If you are planning a learning platform, exploring AI in education, or looking for a speaker or guest, message me on LinkedIn.</p>
-        <div class="btns"><a class="main" href="https://www.linkedin.com/in/ankitgarg3/" rel="me">Connect on LinkedIn</a><a href="https://www.instagram.com/anks0985/" rel="me">Instagram</a><a href="https://twitter.com/anks0985" rel="me">X</a></div>
+        <div class="btns">
+          <a class="main" href="https://www.linkedin.com/in/ankitgarg3/" rel="me"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"> <path d="m23.994 24v-.001h.006v-8.802c0-4.306-.927-7.623-5.961-7.623-2.42 0-4.044 1.328-4.707 2.587h-.07v-2.185h-4.773v16.023h4.97v-7.934c0-2.089.396-4.109 2.983-4.109 2.549 0 2.587 2.384 2.587 4.243v7.801z" /> <path d="m.396 7.977h4.976v16.023h-4.976z" /> <path d="m2.882 0c-1.591 0-2.882 1.291-2.882 2.882s1.291 2.909 2.882 2.909 2.882-1.318 2.882-2.909c-.001-1.591-1.292-2.882-2.882-2.882z" /> </svg>Connect on LinkedIn</a>
+          <a class="ico" href="https://www.instagram.com/anks0985/" rel="me" aria-label="Ankit Garg on Instagram" title="Instagram"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"> <path d="M352,0H160C71.648,0,0,71.648,0,160v192c0,88.352,71.648,160,160,160h192c88.352,0,160-71.648,160-160V160C512,71.648,440.352,0,352,0z M464,352c0,61.76-50.24,112-112,112H160c-61.76,0-112-50.24-112-112V160C48,98.24,98.24,48,160,48h192c61.76,0,112,50.24,112,112V352z" /> <path d="M256,128c-70.688,0-128,57.312-128,128s57.312,128,128,128s128-57.312,128-128S326.688,128,256,128z M256,336c-44.096,0-80-35.904-80-80c0-44.128,35.904-80,80-80s80,35.872,80,80C336,300.096,300.096,336,256,336z" /> <circle cx="393.6" cy="118.4" r="17.056" /> </svg></a>
+          <a class="ico" href="https://twitter.com/anks0985" rel="me" aria-label="Ankit Garg on X" title="X"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        </div>
       </div></div>
     </article>
   </main>
