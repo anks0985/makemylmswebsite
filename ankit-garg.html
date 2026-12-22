@@ -97,48 +97,115 @@
   <link rel="stylesheet" href="/assets/css/animate.css">
   <link rel="stylesheet" href="/assets/sass/main.css">
   <style>
-    .ag { color: #444; font-size: 17px; line-height: 1.7; }
-    .ag h1, .ag h2, .ag h3 { text-align: left; margin: 0; }
-    .ag p, .ag li, .ag dd, .ag dt { font-size: inherit; line-height: inherit; color: inherit; margin: 0; }
-    .ag ul, .ag dl { margin: 0; padding: 0; list-style: none; }
-    .ag .in { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-    .ag .hero { background: #2b215f; color: #fff; padding: 140px 0 56px; }
-    .ag .hero .face { display: block; width: 150px; height: 150px; object-fit: cover; border-radius: 50%; border: 4px solid #fff; margin-bottom: 20px; }
-    .ag .hero .name { display: block; font-weight: 400; line-height: 1.5; font-size: 20px; color: #f3b6d6; margin-bottom: 10px; }
-    .ag .hero h1 { color: #fff; font-size: 44px; line-height: 1.2; font-weight: 700; max-width: 800px; }
-    .ag .hero .lead { font-size: 19px; max-width: 700px; margin-top: 20px; color: #e8e5f5; }
-    .ag .btns { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
-    .ag .btns a { display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: 600; font-size: 16px; text-decoration: none; border: 2px solid #fff; color: #fff; }
-    .ag .btns { align-items: center; }
-    .ag .btns a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
-    .ag .btns svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
-    .ag .btns svg path { fill: currentColor; }
-    .ag .btns a.ico { width: 50px; height: 50px; padding: 0; border-radius: 50%; }
-    .ag .btns a:focus-visible { outline: 3px solid #f3b6d6; outline-offset: 3px; }
+    .ag { color: #3f3d4d; font-size: 17px; line-height: 1.7; font-weight: 400; }
+    .ag h1, .ag h2, .ag h3 { text-align: left; margin: 0; font-weight: 700; color: #2b215f; }
+    .ag p, .ag li, .ag dd, .ag dt { font-size: inherit; line-height: inherit; font-weight: inherit; color: inherit; margin: 0; }
+    .ag ul, .ag ol, .ag dl { margin: 0; padding: 0; list-style: none; }
+    .ag .in { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .ag h2 { font-size: 34px; line-height: 1.25; }
+    .ag a.t { color: #2b215f; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+    .ag .hero { background: #2b215f; color: #fff; padding: 150px 0 64px; }
+    .ag .hero .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 72px; align-items: start; }
+    .ag .hero .in > * { grid-column: 1; }
+    .ag .hero .face { display: block; grid-column: 2; grid-row: 1 / span 3; align-self: center; width: clamp(190px, 25vw, 330px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 5px solid #fff; }
+    .ag .hero h1 { color: #fff; font-size: clamp(36px, 3.5vw, 48px); line-height: 1.18; max-width: 720px; text-wrap: balance; }
+    .ag .hero .name { display: block; font-size: 22px; line-height: 1.4; font-weight: 600; color: #f7b9d8; margin-bottom: 14px; }
+    .ag .hero .lead { font-size: 20px; line-height: 1.65; max-width: 660px; margin-top: 22px; color: #eceaf7; text-wrap: pretty; }
+
+    .ag .btns { display: flex; align-items: center; gap: 14px; }
+    .ag .hero .btns { margin-top: 34px; }
+    .ag .btns a { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 26px; border-radius: 6px; border: 2px solid #fff; color: #fff; font-weight: 600; font-size: 16px; line-height: 1.5; text-decoration: none; white-space: nowrap; }
+    .ag .btns svg { width: 20px; height: 20px; flex: none; }
+    .ag .btns svg, .ag .btns svg path { fill: currentColor; }
+    .ag .btns a.ico { width: 52px; height: 52px; padding: 0; border-radius: 50%; flex: none; }
     .ag .btns a.main { background: #fff; color: #2b215f; }
-    .ag .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; padding: 36px 0; border-bottom: 1px solid #e2dfee; }
-    .ag .facts dt { font-size: 34px; line-height: 1.2; font-weight: 700; color: #a5197f; }
-    .ag .facts dd { font-size: 16px; line-height: 1.5; margin-top: 4px; }
-    .ag section.b { padding: 52px 0 0; }
-    .ag h2 { font-size: 30px; line-height: 1.3; font-weight: 700; color: #2b215f; margin-bottom: 18px; }
-    .ag section.b p { max-width: 760px; margin-bottom: 16px; }
-    .ag .work { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 48px; }
-    .ag .work h3 { font-size: 20px; line-height: 1.35; font-weight: 700; color: #2b215f; margin: 2px 0 8px; }
-    .ag .work .org { font-size: 15px; font-weight: 600; color: #a5197f; margin: 0; }
-    .ag .work p { margin: 0; }
-    .ag .career li { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid #e2dfee; }
-    .ag .career .yr { color: #666; }
-    .ag .career strong { color: #2b215f; }
-    .ag a.t { color: #2b215f; text-decoration: underline; }
-    .ag .end { margin-top: 56px; margin-bottom: 40px; padding: 40px 0; background: #f4f2fa; }
+    .ag .btns a.main:hover { background: #fbe3ef; border-color: #fbe3ef; }
+    .ag .btns a.ico:hover { background: #fff; color: #2b215f; }
+    .ag .btns a:focus-visible { outline: 3px solid #e83e8c; outline-offset: 3px; }
+
+    .ag .facts { background: #21184c; color: #fff; }
+    .ag .facts dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-top: 32px; padding-bottom: 34px; }
+    .ag .facts dt { font-size: 40px; line-height: 1.15; font-weight: 700; color: #fff; }
+    .ag .facts dd { font-size: 16px; line-height: 1.5; margin-top: 6px; color: #d5d0ea; max-width: 210px; }
+
+    .ag section.b { padding: 88px 0; }
+    .ag section.tint { background: #f5f3fb; }
+    .ag .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 72px; }
+    .ag .story p + p { margin-top: 18px; }
+    .ag .story p:first-child { font-size: 20px; line-height: 1.6; color: #2b215f; }
+
+    .ag .svc { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; margin-top: 40px; }
+    .ag .svc > div { border-top: 2px solid #2b215f; padding-top: 20px; }
+    .ag .svc h3 { font-size: 22px; line-height: 1.35; margin-bottom: 8px; }
+
+    .ag .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    .ag .work > div { border: 1px solid #dcd7ec; border-radius: 10px; padding: 28px 28px 30px; }
+    .ag .work .org { font-size: 15px; font-weight: 600; color: #a5197f; }
+    .ag .work h3 { font-size: 21px; line-height: 1.35; margin: 6px 0 12px; }
+    .ag .work p:last-child { font-size: 16px; line-height: 1.65; }
+
+    .ag section.ai { background: #2b215f; color: #e3dff3; }
+    .ag .ai h2 { color: #f7b9d8; font-size: 24px; line-height: 1.4; }
+    .ag .ai .say { font-size: 36px; line-height: 1.3; font-weight: 700; color: #fff; margin-bottom: 20px; }
+
+    .ag .know > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #dcd7ec; }
+    .ag .know > div:first-child { border-top: 0; padding-top: 4px; }
+    .ag .know dt { font-weight: 700; color: #2b215f; }
+
+    .ag section.last { padding-top: 0; }
+    .ag .career li { position: relative; padding: 0 0 26px 34px; }
+    .ag .career li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #a5197f; box-sizing: border-box; z-index: 1; }
+    .ag .career li::after { content: ""; position: absolute; left: 6px; top: 14px; bottom: -8px; width: 2px; background: #dcd7ec; }
+    .ag .career li:first-child::before { background: #a5197f; }
+    .ag .career li:last-child { padding-bottom: 0; }
+    .ag .career li:last-child::after { display: none; }
+    .ag .career span, .ag .career strong { display: block; }
+    .ag .career .yr { font-size: 15px; line-height: 1.8; color: #66627a; }
+    .ag .career strong { font-size: 19px; line-height: 1.4; color: #2b215f; }
+
+    .ag .end { margin-bottom: 40px; }
+    .ag .end .in { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+    .ag .end p { margin-top: 12px; max-width: 620px; }
     .ag .end .btns a { border-color: #2b215f; color: #2b215f; }
     .ag .end .btns a.main { background: #2b215f; color: #fff; }
-    @media (min-width: 701px) {
-      .ag .hero .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: start; }
-      .ag .hero .in > * { grid-column: 1; }
-      .ag .hero .face { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: clamp(180px, 24vw, 280px); height: clamp(180px, 24vw, 280px); margin: 0; }
+    .ag .end .btns a.main:hover, .ag .end .btns a.ico:hover { background: #a5197f; border-color: #a5197f; color: #fff; }
+
+    /* the site header is taller on wide screens */
+    @media (min-width: 1499px) { .ag .hero { padding-top: 195px; padding-bottom: 72px; } }
+    @media (max-width: 1000px) {
+      .ag .split { grid-template-columns: 1fr; row-gap: 24px; }
+      .ag .work { grid-template-columns: 1fr 1fr; }
+      .ag .hero .in { column-gap: 40px; }
+      .ag .end .in { flex-direction: column; align-items: flex-start; gap: 28px; }
+      .ag section.b { padding: 68px 0; }
+      .ag section.last { padding-top: 0; }
     }
-    @media (max-width: 700px) { .ag .btns { flex-wrap: nowrap; gap: 8px; } .ag .btns a.main { padding: 10px 12px; gap: 8px; font-size: 15px; white-space: nowrap; } .ag .btns a.ico { width: 44px; height: 44px; flex: none; } .ag .hero .face { width: 120px; height: 120px; } .ag .hero { padding: 110px 0 40px; } .ag .hero h1 { font-size: 31px; } .ag .hero .lead { font-size: 17px; } .ag .facts { grid-template-columns: 1fr 1fr; gap: 24px; } .ag .work { grid-template-columns: 1fr; gap: 24px; } .ag h2 { font-size: 25px; } .ag .career li { grid-template-columns: 1fr; gap: 0; } }
+    @media (max-width: 700px) {
+      .ag { font-size: 16px; }
+      .ag .in { padding: 0 24px; }
+      .ag h2 { font-size: 27px; }
+      .ag .hero { padding: 96px 0 44px; }
+      .ag .hero .in { display: block; }
+      .ag .hero .face { width: 132px; margin-bottom: 22px; border-width: 4px; }
+      .ag .hero h1 { font-size: 32px; }
+      .ag .hero .name { font-size: 19px; margin-bottom: 8px; }
+      .ag .hero .lead { font-size: 17px; }
+      .ag .btns { gap: 8px; }
+      .ag .btns a.main { padding: 10px 12px; gap: 8px; font-size: 15px; }
+      .ag .btns a.ico { width: 44px; height: 44px; }
+      .ag .facts dl { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .ag .facts dt { font-size: 32px; }
+      .ag section.b { padding: 56px 0; }
+      .ag section.last { padding-top: 0; }
+      .ag .story p:first-child { font-size: 18px; }
+      .ag .svc, .ag .work { grid-template-columns: 1fr; margin-top: 28px; }
+      .ag .svc { gap: 30px; }
+      .ag .work { gap: 16px; }
+      .ag .work > div { padding: 22px 22px 24px; }
+      .ag .ai .say { font-size: 27px; }
+      .ag .know > div { grid-template-columns: 1fr; gap: 2px; }
+    }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16722568718"></script>
   <script>
@@ -214,73 +281,78 @@
           <a class="ico" href="https://twitter.com/anks0985" rel="me" aria-label="Ankit Garg on X" title="X"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         </div>
       </div></div>
-      <div class="in">
-        <dl class="facts">
-          <div><dt>20 years</dt><dd>in education and learning technology</dd></div>
-          <div><dt>15+</dt><dd>LMS implementations</dd></div>
-          <div><dt>100+</dt><dd>people in the teams I have managed</dd></div>
-          <div><dt>20+</dt><dd>custom AI apps and automations</dd></div>
-        </dl>
-        <section class="b">
-          <h2>From the server room to the boardroom</h2>
+      <div class="facts"><dl class="in">
+        <div><dt>20 years</dt><dd>in education and learning technology</dd></div>
+        <div><dt>15+</dt><dd>LMS implementations</dd></div>
+        <div><dt>100+</dt><dd>people in the teams I have managed</dd></div>
+        <div><dt>20+</dt><dd>custom AI apps and automations</dd></div>
+      </dl></div>
+      <section class="b"><div class="in split">
+        <h2>From the server room to the boardroom</h2>
+        <div class="story">
           <p>I started in 2006 as a hardware and network engineer and worked my way up through every layer of learning technology: servers, LMS administration, course design, operations, consulting and product strategy. Few people in EdTech have run the infrastructure, built the courses and led the business side too.</p>
           <p>That is why organisations bring me in when a learning project is large, complicated or stuck. I have consulted for reputed organisations in India and internationally, and handled multilateral projects where several partners, vendors and technology teams have to move together.</p>
           <p>I founded Make My LMS, and I lead the AI work and the AI-first learning platform at <a class="t" href="https://www.instructohub.com/">InstructoHub</a>.</p>
-        </section>
-        <section class="b">
-          <h2>What organisations call me for</h2>
-          <div class="work">
-            <div><h3>LMS strategy and implementation</h3><p>Choosing the right platform, planning the rollout and getting it adopted, on Moodle, Totara, Open edX or Canvas.</p></div>
-            <div><h3>AI apps and automation</h3><p>Custom AI tools that take repetitive work away from teachers, content teams and administrators, from question generation to data analytics.</p></div>
-            <div><h3>Large, multi-partner programmes</h3><p>One plan and clear ownership across clients, vendors and delivery teams of 100 people or more.</p></div>
-            <div><h3>Moving training online</h3><p>Turning classroom programmes into online courses, with the platform, the content and the team to run them.</p></div>
-          </div>
-        </section>
-        <section class="b">
-          <h2>Selected work</h2>
-          <div class="work">
+        </div>
+      </div></section>
+      <section class="b tint"><div class="in">
+        <h2>What organisations call me for</h2>
+        <div class="svc">
+          <div><h3>LMS strategy and implementation</h3><p>Choosing the right platform, planning the rollout and getting it adopted, on Moodle, Totara, Open edX or Canvas.</p></div>
+          <div><h3>AI apps and automation</h3><p>Custom AI tools that take repetitive work away from teachers, content teams and administrators, from question generation to data analytics.</p></div>
+          <div><h3>Large, multi-partner programmes</h3><p>One plan and clear ownership across clients, vendors and delivery teams of 100 people or more.</p></div>
+          <div><h3>Moving training online</h3><p>Turning classroom programmes into online courses, with the platform, the content and the team to run them.</p></div>
+        </div>
+      </div></section>
+      <section class="b"><div class="in">
+        <h2>Selected work</h2>
+        <div class="work">
           <div><p class="org">Government</p><h3>An LMS built around competencies</h3><p>Developed a learning management system with a competency chart, so training could be tied to the skills employees needed.</p></div>
           <div><p class="org">Global online education</p><h3>1,500 videos localised in two months</h3><p>Managed the language localisation project that redeveloped 1,500 videos for learners in another language.</p></div>
           <div><p class="org">Higher education technology</p><h3>AI question generation inside Canvas</h3><p>Led the creation of an Automatic Question Generator within Instructure Canvas LMS, along with LTI 1.3 connectors and links between LMS, student record and ERP systems.</p></div>
           <div><p class="org">Professional education</p><h3>From classrooms to online courses</h3><p>Built the online learning platform from scratch, connected its scheduling to Salesforce and Vtiger, and led the designers and writers who moved teaching online.</p></div>
           <div><p class="org">Business school</p><h3>Online learning for working professionals</h3><p>Ran and improved the Moodle LMS, created online courses for the professional MBA programme, and set up a separate in-house LMS for employee training.</p></div>
           <div><p class="org">Corporate training</p><h3>Lower training costs</h3><p>Advised on LMS implementation and ERP training using Moodle and Articulate Storyline, which cut the cost of training.</p></div>
-          </div>
-        </section>
-        <section class="b">
-          <h2>What I know well</h2>
-          <p><strong>Platforms:</strong> Moodle, Totara, Open edX and Canvas, including hosting on AWS and Linux.</p>
-          <p><strong>Integration:</strong> LTI 1.3, student record systems, ERP and CRM.</p>
-          <p><strong>Learning design:</strong> self-paced courses, Articulate Storyline templates, accessibility features and gamification.</p>
-          <p><strong>Leadership:</strong> teams of designers, writers and specialists, vendors, presales and product direction. I am Agile certified and hold an MBA in IT from Karnataka State Open University.</p>
-        </section>
-        <section class="b">
-          <h2>What I think about AI</h2>
-          <p>Many people are afraid of AI. After building more than 20 AI apps and automations, I believe it is good for people when we use it well. It should give teachers time back, not replace them. On this site I write about learning, teaching and technology, and I take the worries as seriously as the benefits.</p>
-        </section>
-        <section class="b">
-          <h2>Career</h2>
-          <ul class="career">
-          <li><span class="yr">2024 to now</span><span><strong>AI and AI-first LMS lead</strong>, InstructoHub</span></li>
-          <li><span class="yr">From 2020</span><span><strong>Practice Head</strong>, LearningMate</span></li>
-          <li><span class="yr">2018 to 2020</span><span><strong>Senior Manager, e-Learning</strong>, EduPristine</span></li>
-          <li><span class="yr">2016 to 2018</span><span><strong>Independent EdTech consultant</strong>, government, education and corporate projects</span></li>
-          <li><span class="yr">2014 to 2016</span><span><strong>Senior Manager, LMS</strong>, BRIDGE School of Management</span></li>
-          <li><span class="yr">2010 to 2014</span><span><strong>Operations Manager</strong>, Dragonfly Education</span></li>
-          <li><span class="yr">2008 to 2009</span><span><strong>System Administrator</strong>, New Horizons India</span></li>
-          <li><span class="yr">2006 to 2008</span><span><strong>Hardware and Network Engineer</strong>, Educomp Solutions</span></li>
-          </ul>
-        </section>
-      </div>
-      <div class="end"><div class="in">
-        <h2>Let's build something that works</h2>
-        <p>If you are planning a learning platform, exploring AI in education, or looking for a speaker or guest, message me on LinkedIn.</p>
+        </div>
+      </div></section>
+      <section class="b ai"><div class="in split">
+        <h2>What I think about AI</h2>
+        <div>
+          <p class="say">AI should give teachers time back, not replace them.</p>
+          <p>Many people are afraid of AI. After building more than 20 AI apps and automations, I believe it is good for people when we use it well. On this site I write about learning, teaching and technology, and I take the worries as seriously as the benefits.</p>
+        </div>
+      </div></section>
+      <section class="b"><div class="in split">
+        <h2>What I know well</h2>
+        <dl class="know">
+          <div><dt>Platforms</dt><dd>Moodle, Totara, Open edX and Canvas, including hosting on AWS and Linux.</dd></div>
+          <div><dt>Integration</dt><dd>LTI 1.3, student record systems, ERP and CRM.</dd></div>
+          <div><dt>Learning design</dt><dd>Self-paced courses, Articulate Storyline templates, accessibility features and gamification.</dd></div>
+          <div><dt>Leadership</dt><dd>Teams of designers, writers and specialists, vendors, presales and product direction. I am Agile certified and hold an MBA in IT from Karnataka State Open University.</dd></div>
+        </dl>
+      </div></section>
+      <section class="b last"><div class="in split">
+        <h2>Career</h2>
+        <ol class="career">
+          <li><span class="yr">2024 to now</span><strong>AI and AI-first LMS lead</strong><span class="co">InstructoHub</span></li>
+          <li><span class="yr">From 2020</span><strong>Practice Head</strong><span class="co">LearningMate</span></li>
+          <li><span class="yr">2018 to 2020</span><strong>Senior Manager, e-Learning</strong><span class="co">EduPristine</span></li>
+          <li><span class="yr">2016 to 2018</span><strong>Independent EdTech consultant</strong><span class="co">Government, education and corporate projects</span></li>
+          <li><span class="yr">2014 to 2016</span><strong>Senior Manager, LMS</strong><span class="co">BRIDGE School of Management</span></li>
+          <li><span class="yr">2010 to 2014</span><strong>Operations Manager</strong><span class="co">Dragonfly Education</span></li>
+          <li><span class="yr">2008 to 2009</span><strong>System Administrator</strong><span class="co">New Horizons India</span></li>
+          <li><span class="yr">2006 to 2008</span><strong>Hardware and Network Engineer</strong><span class="co">Educomp Solutions</span></li>
+        </ol>
+      </div></section>
+      <section class="b tint end"><div class="in">
+        <div><h2>Let's build something that works</h2>
+        <p>If you are planning a learning platform, exploring AI in education, or looking for a speaker or guest, message me on LinkedIn.</p></div>
         <div class="btns">
           <a class="main" href="https://www.linkedin.com/in/ankitgarg3/" rel="me"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"> <path d="m23.994 24v-.001h.006v-8.802c0-4.306-.927-7.623-5.961-7.623-2.42 0-4.044 1.328-4.707 2.587h-.07v-2.185h-4.773v16.023h4.97v-7.934c0-2.089.396-4.109 2.983-4.109 2.549 0 2.587 2.384 2.587 4.243v7.801z" /> <path d="m.396 7.977h4.976v16.023h-4.976z" /> <path d="m2.882 0c-1.591 0-2.882 1.291-2.882 2.882s1.291 2.909 2.882 2.909 2.882-1.318 2.882-2.909c-.001-1.591-1.292-2.882-2.882-2.882z" /> </svg>Connect on LinkedIn</a>
           <a class="ico" href="https://www.instagram.com/anks0985/" rel="me" aria-label="Ankit Garg on Instagram" title="Instagram"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"> <path d="M352,0H160C71.648,0,0,71.648,0,160v192c0,88.352,71.648,160,160,160h192c88.352,0,160-71.648,160-160V160C512,71.648,440.352,0,352,0z M464,352c0,61.76-50.24,112-112,112H160c-61.76,0-112-50.24-112-112V160C48,98.24,98.24,48,160,48h192c61.76,0,112,50.24,112,112V352z" /> <path d="M256,128c-70.688,0-128,57.312-128,128s57.312,128,128,128s128-57.312,128-128S326.688,128,256,128z M256,336c-44.096,0-80-35.904-80-80c0-44.128,35.904-80,80-80s80,35.872,80,80C336,300.096,300.096,336,256,336z" /> <circle cx="393.6" cy="118.4" r="17.056" /> </svg></a>
           <a class="ico" href="https://twitter.com/anks0985" rel="me" aria-label="Ankit Garg on X" title="X"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
         </div>
-      </div></div>
+      </div></section>
     </article>
   </main>
   <footer>
