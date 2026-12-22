@@ -75,6 +75,13 @@
     "alumniOf": {
       "@type": "CollegeOrUniversity",
       "name": "Karnataka State Open University"
+    },
+    "image": {
+      "@type": "ImageObject",
+      "url": "https://makemylms.com/assets/images/ankit-garg.jpg",
+      "width": 599,
+      "height": 601,
+      "caption": "Portrait of Ankit Garg, EdTech and LMS consultant and founder of Make My LMS, in a green blazer and white shirt."
     }
   }
 }
@@ -91,6 +98,9 @@
     .ag ul, .ag dl { margin: 0; padding: 0; list-style: none; }
     .ag .in { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
     .ag .hero { background: #2b215f; color: #fff; padding: 140px 0 56px; }
+    .ag .hero .in { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
+    .ag .hero .txt { flex: 1 1 auto; min-width: 0; }
+    .ag .hero .face { flex: 0 0 300px; width: 300px; height: auto; border-radius: 10px; }
     .ag .hero .name { display: block; font-weight: 400; line-height: 1.5; font-size: 20px; color: #f3b6d6; margin-bottom: 10px; }
     .ag .hero h1 { color: #fff; font-size: 44px; line-height: 1.2; font-weight: 700; max-width: 800px; }
     .ag .hero .lead { font-size: 19px; max-width: 700px; margin-top: 20px; color: #e8e5f5; }
@@ -114,7 +124,7 @@
     .ag .end { margin-top: 56px; margin-bottom: 40px; padding: 40px 0; background: #f4f2fa; }
     .ag .end .btns a { border-color: #2b215f; color: #2b215f; }
     .ag .end .btns a.main { background: #2b215f; color: #fff; }
-    @media (max-width: 700px) { .ag .hero { padding: 110px 0 40px; } .ag .hero h1 { font-size: 31px; } .ag .hero .lead { font-size: 17px; } .ag .facts { grid-template-columns: 1fr 1fr; gap: 24px; } .ag .work { grid-template-columns: 1fr; gap: 24px; } .ag h2 { font-size: 25px; } .ag .career li { grid-template-columns: 1fr; gap: 0; } }
+    @media (max-width: 700px) { .ag .hero .in { flex-direction: column; align-items: flex-start; gap: 28px; } .ag .hero .face { order: -1; flex: none; width: 170px; } .ag .hero { padding: 110px 0 40px; } .ag .hero h1 { font-size: 31px; } .ag .hero .lead { font-size: 17px; } .ag .facts { grid-template-columns: 1fr 1fr; gap: 24px; } .ag .work { grid-template-columns: 1fr; gap: 24px; } .ag h2 { font-size: 25px; } .ag .career li { grid-template-columns: 1fr; gap: 0; } }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16722568718"></script>
   <script>
@@ -180,10 +190,12 @@
   </header>
   <main>
     <article class="ag">
-      <div class="hero"><div class="in">
+      <div class="hero"><div class="in"><div class="txt">
         <h1><span class="name">Ankit Garg</span> 20 years of making learning technology work at scale</h1>
         <p class="lead">I am an EdTech leader and consultant. I have delivered more than 15 LMS implementations, led teams of over 100 people, and built more than 20 AI apps and automations for organisations in India and abroad.</p>
         <div class="btns"><a class="main" href="https://www.linkedin.com/in/ankitgarg3/" rel="me">Connect on LinkedIn</a><a href="/contact-us.html">Contact me</a></div>
+        </div>
+        <img class="face" src="assets/images/ankit-garg.jpg" alt="Portrait of Ankit Garg, EdTech and LMS consultant and founder of Make My LMS, in a green blazer and white shirt." width="599" height="601">
       </div></div>
       <div class="in">
         <dl class="facts">
