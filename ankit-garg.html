@@ -66,7 +66,9 @@
       "Totara",
       "Open edX",
       "Canvas LMS",
-      "Learning Tools Interoperability (LTI)"
+      "Learning Tools Interoperability (LTI)",
+      "Instructional design",
+      "Educational video production"
     ],
     "sameAs": [
       "https://www.linkedin.com/in/ankitgarg3/",
@@ -77,10 +79,6 @@
       "https://medium.com/@anks0985",
       "https://www.quora.com/profile/Ankit-Garg-131"
     ],
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "Karnataka State Open University"
-    },
     "image": {
       "@type": "ImageObject",
       "url": "https://makemylms.com/assets/images/ankit-garg.jpg",
@@ -125,7 +123,7 @@
     .ag .btns a:focus-visible { outline: 3px solid #e83e8c; outline-offset: 3px; }
 
     .ag .facts { background: #21184c; color: #fff; }
-    .ag .facts dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; padding-top: 32px; padding-bottom: 34px; }
+    .ag .facts dl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; padding-top: 32px; padding-bottom: 34px; }
     .ag .facts dt { font-size: 40px; line-height: 1.15; font-weight: 700; color: #fff; }
     .ag .facts dd { font-size: 16px; line-height: 1.5; margin-top: 6px; color: #d5d0ea; max-width: 210px; }
 
@@ -139,7 +137,11 @@
     .ag .svc > div { border-top: 2px solid #2b215f; padding-top: 20px; }
     .ag .svc h3 { font-size: 22px; line-height: 1.35; margin-bottom: 8px; }
 
-    .ag .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+    .ag .lead-work { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 20px 56px; margin-top: 40px; padding: 40px; border-radius: 10px; background: #f5f3fb; }
+    .ag .lead-work h3 { font-size: 30px; line-height: 1.28; margin-top: 8px; }
+    .ag .lead-work .org { font-size: 15px; line-height: 1.5; font-weight: 600; color: #a5197f; }
+    .ag .lead-work p + p { margin-top: 14px; }
+    .ag .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
     .ag .work > div { border: 1px solid #dcd7ec; border-radius: 10px; padding: 28px 28px 30px; }
     .ag .work .org { font-size: 15px; font-weight: 600; color: #a5197f; }
     .ag .work h3 { font-size: 21px; line-height: 1.35; margin: 6px 0 12px; }
@@ -176,6 +178,8 @@
     @media (max-width: 1000px) {
       .ag .split { grid-template-columns: 1fr; row-gap: 24px; }
       .ag .work { grid-template-columns: 1fr 1fr; }
+      .ag .lead-work { grid-template-columns: 1fr; padding: 32px; }
+      .ag .facts dl { grid-template-columns: repeat(3, 1fr); }
       .ag .hero .in { column-gap: 40px; }
       .ag .end .in { flex-direction: column; align-items: flex-start; gap: 28px; }
       .ag section.b { padding: 68px 0; }
@@ -200,8 +204,10 @@
       .ag section.last { padding-top: 0; }
       .ag .story p:first-child { font-size: 18px; }
       .ag .svc, .ag .work { grid-template-columns: 1fr; margin-top: 28px; }
+      .ag .lead-work { margin-top: 28px; padding: 24px 22px; }
+      .ag .lead-work h3 { font-size: 24px; }
       .ag .svc { gap: 30px; }
-      .ag .work { gap: 16px; }
+      .ag .work { gap: 16px; margin-top: 16px; }
       .ag .work > div { padding: 22px 22px 24px; }
       .ag .ai .say { font-size: 27px; }
       .ag .know > div { grid-template-columns: 1fr; gap: 2px; }
@@ -284,6 +290,7 @@
       <div class="facts"><dl class="in">
         <div><dt>20 years</dt><dd>in education and learning technology</dd></div>
         <div><dt>15+</dt><dd>LMS implementations</dd></div>
+        <div><dt>5,000+</dt><dd>engineering education videos produced</dd></div>
         <div><dt>100+</dt><dd>people in the teams I have managed</dd></div>
         <div><dt>20+</dt><dd>custom AI apps and automations</dd></div>
       </dl></div>
@@ -306,6 +313,13 @@
       </div></section>
       <section class="b"><div class="in">
         <h2>Selected work</h2>
+        <div class="lead-work">
+          <div><p class="org">Engineering education, MagicMarks at Dragonfly Education</p>
+          <h3>5,000+ engineering videos from one production pipeline</h3></div>
+          <div><p>I defined the production process behind MagicMarks, a library of animated video lessons for B.Tech students. The pipeline took each topic from instructional design to content visualisation and finished video, so thousands of lessons could be built the same way.</p>
+          <p>The lessons use 2D animation and English voice-over, and cover first-year, civil, mechanical, and electrical and electronics engineering.</p>
+          <p><a class="t" href="https://www.youtube.com/user/dragonflyeducation">Watch MagicMarks on YouTube</a></p></div>
+        </div>
         <div class="work">
           <div><p class="org">Government</p><h3>An LMS built around competencies</h3><p>Developed a learning management system with a competency chart, so training could be tied to the skills employees needed.</p></div>
           <div><p class="org">Global online education</p><h3>1,500 videos localised in two months</h3><p>Managed the language localisation project that redeveloped 1,500 videos for learners in another language.</p></div>
@@ -328,7 +342,7 @@
           <div><dt>Platforms</dt><dd>Moodle, Totara, Open edX and Canvas, including hosting on AWS and Linux.</dd></div>
           <div><dt>Integration</dt><dd>LTI 1.3, student record systems, ERP and CRM.</dd></div>
           <div><dt>Learning design</dt><dd>Self-paced courses, Articulate Storyline templates, accessibility features and gamification.</dd></div>
-          <div><dt>Leadership</dt><dd>Teams of designers, writers and specialists, vendors, presales and product direction. I am Agile certified and hold an MBA in IT from Karnataka State Open University.</dd></div>
+          <div><dt>Leadership</dt><dd>Teams of designers, writers and specialists, vendors, presales and product direction. I am Agile certified and hold an MBA in IT.</dd></div>
         </dl>
       </div></section>
       <section class="b last"><div class="in split">
@@ -339,7 +353,7 @@
           <li><span class="yr">2018 to 2020</span><strong>Senior Manager, e-Learning</strong><span class="co">EduPristine</span></li>
           <li><span class="yr">2016 to 2018</span><strong>Independent EdTech consultant</strong><span class="co">Government, education and corporate projects</span></li>
           <li><span class="yr">2014 to 2016</span><strong>Senior Manager, LMS</strong><span class="co">BRIDGE School of Management</span></li>
-          <li><span class="yr">2010 to 2014</span><strong>Operations Manager</strong><span class="co">Dragonfly Education</span></li>
+          <li><span class="yr">2010 to 2014</span><strong>Operations Manager</strong><span class="co">Dragonfly Education, including the MagicMarks engineering videos</span></li>
           <li><span class="yr">2008 to 2009</span><strong>System Administrator</strong><span class="co">New Horizons India</span></li>
           <li><span class="yr">2006 to 2008</span><strong>Hardware and Network Engineer</strong><span class="co">Educomp Solutions</span></li>
         </ol>
