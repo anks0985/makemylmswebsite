@@ -131,40 +131,33 @@
     .ag section.tint { background: #f5f3fb; }
     .ag .split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 72px; }
     .ag .story p + p { margin-top: 18px; }
+    .ag .story h3 { font-size: 22px; line-height: 1.35; margin: 40px 0 10px; }
+    .ag .stay { position: sticky; top: 160px; align-self: start; }
     .ag .story p:first-child { font-size: 20px; line-height: 1.6; color: #2b215f; }
 
     .ag .svc { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; margin-top: 40px; }
     .ag .svc > div { border-top: 2px solid #2b215f; padding-top: 20px; }
     .ag .svc h3 { font-size: 22px; line-height: 1.35; margin-bottom: 8px; }
 
-    .ag .lead-work { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 20px 56px; margin-top: 40px; padding: 40px; border-radius: 10px; background: #f5f3fb; }
-    .ag .lead-work h3 { font-size: 30px; line-height: 1.28; margin-top: 8px; }
-    .ag .lead-work .org { font-size: 15px; line-height: 1.5; font-weight: 600; color: #a5197f; }
-    .ag .lead-work p + p { margin-top: 14px; }
-    .ag .work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 24px; }
-    .ag .work > div { border: 1px solid #dcd7ec; border-radius: 10px; padding: 28px 28px 30px; }
-    .ag .work .org { font-size: 15px; font-weight: 600; color: #a5197f; }
-    .ag .work h3 { font-size: 21px; line-height: 1.35; margin: 6px 0 12px; }
-    .ag .work p:last-child { font-size: 16px; line-height: 1.65; }
+    .ag .intro { max-width: 760px; margin-top: 16px; }
+    .ag .jobs { margin-top: 44px; }
+    .ag .jobs > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 72px; padding: 36px 0; border-top: 1px solid #cfc8e6; }
+    .ag .jobs > div:last-child { padding-bottom: 0; }
+    .ag .jobs .org { font-size: 15px; line-height: 1.5; font-weight: 600; color: #a5197f; }
+    .ag .jobs h3 { font-size: 24px; line-height: 1.32; margin-top: 6px; text-wrap: balance; }
+    .ag .jobs p + p { margin-top: 14px; }
 
     .ag section.ai { background: #2b215f; color: #e3dff3; }
     .ag .ai h2 { color: #f7b9d8; font-size: 24px; line-height: 1.4; }
     .ag .ai .say { font-size: 36px; line-height: 1.3; font-weight: 700; color: #fff; margin-bottom: 20px; }
 
+    .ag .beliefs h3 { color: #fff; font-size: 20px; line-height: 1.4; margin: 28px 0 6px; }
+
     .ag .know > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid #dcd7ec; }
     .ag .know > div:first-child { border-top: 0; padding-top: 4px; }
     .ag .know dt { font-weight: 700; color: #2b215f; }
 
-    .ag section.last { padding-top: 0; }
-    .ag .career li { position: relative; padding: 0 0 26px 34px; }
-    .ag .career li::before { content: ""; position: absolute; left: 0; top: 7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #a5197f; box-sizing: border-box; z-index: 1; }
-    .ag .career li::after { content: ""; position: absolute; left: 6px; top: 14px; bottom: -8px; width: 2px; background: #dcd7ec; }
-    .ag .career li:first-child::before { background: #a5197f; }
-    .ag .career li:last-child { padding-bottom: 0; }
-    .ag .career li:last-child::after { display: none; }
-    .ag .career span, .ag .career strong { display: block; }
-    .ag .career .yr { font-size: 15px; line-height: 1.8; color: #66627a; }
-    .ag .career strong { font-size: 19px; line-height: 1.4; color: #2b215f; }
+    .ag .past { font-size: 16px; color: #5d5972; border-top: 1px solid #dcd7ec; padding-top: 20px; }
 
     .ag .end { margin-bottom: 40px; }
     .ag .end .in { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
@@ -177,13 +170,12 @@
     @media (min-width: 1499px) { .ag .hero { padding-top: 195px; padding-bottom: 72px; } }
     @media (max-width: 1000px) {
       .ag .split { grid-template-columns: 1fr; row-gap: 24px; }
-      .ag .work { grid-template-columns: 1fr 1fr; }
-      .ag .lead-work { grid-template-columns: 1fr; padding: 32px; }
+      .ag .stay { position: static; }
+      .ag .jobs > div { grid-template-columns: 1fr; row-gap: 14px; }
       .ag .facts dl { grid-template-columns: repeat(3, 1fr); }
       .ag .hero .in { column-gap: 40px; }
       .ag .end .in { flex-direction: column; align-items: flex-start; gap: 28px; }
       .ag section.b { padding: 68px 0; }
-      .ag section.last { padding-top: 0; }
     }
     @media (max-width: 700px) {
       .ag { font-size: 16px; }
@@ -201,14 +193,13 @@
       .ag .facts dl { grid-template-columns: 1fr 1fr; gap: 24px; }
       .ag .facts dt { font-size: 32px; }
       .ag section.b { padding: 56px 0; }
-      .ag section.last { padding-top: 0; }
       .ag .story p:first-child { font-size: 18px; }
-      .ag .svc, .ag .work { grid-template-columns: 1fr; margin-top: 28px; }
-      .ag .lead-work { margin-top: 28px; padding: 24px 22px; }
-      .ag .lead-work h3 { font-size: 24px; }
+      .ag .svc { grid-template-columns: 1fr; margin-top: 28px; }
       .ag .svc { gap: 30px; }
-      .ag .work { gap: 16px; margin-top: 16px; }
-      .ag .work > div { padding: 22px 22px 24px; }
+      .ag .story h3 { font-size: 20px; margin-top: 32px; }
+      .ag .jobs { margin-top: 28px; }
+      .ag .jobs > div { padding: 28px 0; }
+      .ag .jobs h3 { font-size: 21px; }
       .ag .ai .say { font-size: 27px; }
       .ag .know > div { grid-template-columns: 1fr; gap: 2px; }
     }
@@ -280,7 +271,7 @@
       <div class="hero"><div class="in">
         <img class="face" src="assets/images/ankit-garg.jpg" alt="Portrait of Ankit Garg, EdTech and LMS consultant and founder of Make My LMS, in a green blazer and white shirt." width="599" height="601">
         <h1><span class="name">Ankit Garg</span> 20 years of making learning technology work at scale</h1>
-        <p class="lead">I am an EdTech leader and consultant. I have delivered more than 15 LMS implementations, led teams of over 100 people, and built more than 20 AI apps and automations for organisations in India and abroad.</p>
+        <p class="lead">I help schools, universities, companies and governments use technology to teach well. My work covers the whole journey: the platform, the content, the people and now AI.</p>
         <div class="btns">
           <a class="main" href="https://www.linkedin.com/in/ankitgarg3/" rel="me"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"> <path d="m23.994 24v-.001h.006v-8.802c0-4.306-.927-7.623-5.961-7.623-2.42 0-4.044 1.328-4.707 2.587h-.07v-2.185h-4.773v16.023h4.97v-7.934c0-2.089.396-4.109 2.983-4.109 2.549 0 2.587 2.384 2.587 4.243v7.801z" /> <path d="m.396 7.977h4.976v16.023h-4.976z" /> <path d="m2.882 0c-1.591 0-2.882 1.291-2.882 2.882s1.291 2.909 2.882 2.909 2.882-1.318 2.882-2.909c-.001-1.591-1.292-2.882-2.882-2.882z" /> </svg>Connect on LinkedIn</a>
           <a class="ico" href="https://www.instagram.com/anks0985/" rel="me" aria-label="Ankit Garg on Instagram" title="Instagram"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"> <path d="M352,0H160C71.648,0,0,71.648,0,160v192c0,88.352,71.648,160,160,160h192c88.352,0,160-71.648,160-160V160C512,71.648,440.352,0,352,0z M464,352c0,61.76-50.24,112-112,112H160c-61.76,0-112-50.24-112-112V160C48,98.24,98.24,48,160,48h192c61.76,0,112,50.24,112,112V352z" /> <path d="M256,128c-70.688,0-128,57.312-128,128s57.312,128,128,128s128-57.312,128-128S326.688,128,256,128z M256,336c-44.096,0-80-35.904-80-80c0-44.128,35.904-80,80-80s80,35.872,80,80C336,300.096,300.096,336,256,336z" /> <circle cx="393.6" cy="118.4" r="17.056" /> </svg></a>
@@ -295,68 +286,104 @@
         <div><dt>20+</dt><dd>custom AI apps and automations</dd></div>
       </dl></div>
       <section class="b"><div class="in split">
-        <h2>From the server room to the boardroom</h2>
+        <h2 class="stay">From network cables to AI-first learning</h2>
         <div class="story">
-          <p>I started in 2006 as a hardware and network engineer and worked my way up through every layer of learning technology: servers, LMS administration, course design, operations, consulting and product strategy. Few people in EdTech have run the infrastructure, built the courses and led the business side too.</p>
-          <p>That is why organisations bring me in when a learning project is large, complicated or stuck. I have consulted for reputed organisations in India and internationally, and handled multilateral projects where several partners, vendors and technology teams have to move together.</p>
-          <p>I founded Make My LMS, and I lead the AI work and the AI-first learning platform at <a class="t" href="https://www.instructohub.com/">InstructoHub</a>.</p>
+          <p>I have spent 20 years finding out what makes learning technology useful to the people it is meant for. I started with cables and servers. Since then I have run learning platforms, produced video lessons by the thousand, moved classrooms online, consulted independently and led large teams. Today I build with AI.</p>
+
+          <h3>Learning how things work</h3>
+          <p>I began in 2006 as a hardware and network engineer at an education company. After that I was a system administrator at an IT training company. It was practical work. A machine or a network had a job to do, and somebody was waiting for it.</p>
+          <p>I still think that way. When someone tells me a platform will scale, I ask where it is hosted, how it is secured and who looks after it on a bad day. I can have that conversation with engineers, and then explain the answer to a principal or a CEO in plain words.</p>
+
+          <h3>Making lessons by the thousand</h3>
+          <p>Next I moved from the machines to what learners see on them. As Operations Manager at Dragonfly Education, I worked on MagicMarks, a library of animated lessons for engineering students. We produced more than 5,000 videos.</p>
+          <p>Those years taught me to respect process. A talented team can make one excellent lesson by working late. To make thousands, you need a clear path from subject to script to screen, and a standard that everyone on the team understands.</p>
+
+          <h3>Sitting on the institution's side of the table</h3>
+          <p>At a business school I took charge of the learning platform itself. I ran and improved its Moodle LMS, worked with instructional designers on online courses for a professional MBA programme, and set up a separate system for training employees.</p>
+          <p>Working professionals study after office hours, somewhere between a late meeting and dinner. They notice quickly when a course wastes their time. Designing for them made me careful about every extra click and every unnecessary slide.</p>
+
+          <h3>Going independent</h3>
+          <p>In 2016 I left my job to consult on my own. For almost three years I worked across government, education and corporate training, on everything from building an LMS to localising video lessons and supporting students at the start of a semester.</p>
+          <p>Consulting taught me to listen before I suggest anything. A client may ask for an LMS when the real need is a clear record of who can do what. Those two requests lead to very different projects.</p>
+
+          <h3>Taking classrooms online</h3>
+          <p>I then joined a professional education company to lead its move from classroom teaching to online learning. I set up the platform from scratch and led the instructional designers, graphic designers and writers who rebuilt the courses.</p>
+          <p>A recorded lecture is only a starting point for an online course. Ours had to hold a learner's attention without a teacher in the room, so we added visuals and audio, interactive quizzes, glossaries, transcripts, screen reader support and game elements.</p>
+
+          <h3>Connecting systems for global clients</h3>
+          <p>From 2020, as a Practice Head, I worked with international clients on a larger puzzle: getting learning platforms, student records and business systems to share information. I led specialist teams, guided instructional design, and took part in presales and investment decisions. It was also where I led the creation of an AI question generator inside Canvas.</p>
+          <p>When this kind of work goes well, nobody notices it. A teacher opens a course and the right students are already there.</p>
+
+          <h3>Building with AI</h3>
+          <p>I founded Make My LMS, and I now lead the AI work and the AI-first learning platform at <a class="t" href="https://www.instructohub.com/">InstructoHub</a>. I have built more than 20 custom AI apps and automations so far.</p>
+          <p>AI brings every earlier part of my career together. It needs sound infrastructure, good content, a reliable process and patience with the people who will use it. I am glad I learned those first.</p>
         </div>
       </div></section>
       <section class="b tint"><div class="in">
-        <h2>What organisations call me for</h2>
-        <div class="svc">
-          <div><h3>LMS strategy and implementation</h3><p>Choosing the right platform, planning the rollout and getting it adopted, on Moodle, Totara, Open edX or Canvas.</p></div>
-          <div><h3>AI apps and automation</h3><p>Custom AI tools that take repetitive work away from teachers, content teams and administrators, from question generation to data analytics.</p></div>
-          <div><h3>Large, multi-partner programmes</h3><p>One plan and clear ownership across clients, vendors and delivery teams of 100 people or more.</p></div>
-          <div><h3>Moving training online</h3><p>Turning classroom programmes into online courses, with the platform, the content and the team to run them.</p></div>
+        <h2>Work I am proud of</h2>
+        <p class="intro">I keep client names private. The work itself is described as it happened.</p>
+        <div class="jobs">
+          <div><div><p class="org">Engineering education, MagicMarks at Dragonfly Education</p><h3>5,000+ engineering videos from one production pipeline</h3></div>
+          <div><p>Engineering students have to picture things they cannot easily see, such as the forces inside a beam or the current in a circuit. Animation is a good way to show them, but it is slow to make one lesson at a time.</p>
+          <p>I defined the production process that took each topic from instructional design to content visualisation and then to finished video. The library covers first-year, civil, mechanical, and electrical and electronics engineering, with 2D animation and English voice-over.</p>
+          <p><a class="t" href="https://www.youtube.com/user/dragonflyeducation">Watch MagicMarks on YouTube</a></p></div></div>
+
+          <div><div><p class="org">Global online education</p><h3>1,500 videos localised in two months</h3></div>
+          <div><p>A large library of lessons had to reach learners in another language. I managed the localisation project, in which 1,500 videos were redeveloped within two months.</p>
+          <p>At that volume, planning matters as much as translation. A small mistake in the first video becomes a big one if it is repeated 1,500 times.</p></div></div>
+
+          <div><div><p class="org">Government</p><h3>An LMS built around skills</h3></div>
+          <div><p>A government department wanted its training to build the skills its employees needed. I developed a learning management system with a competency chart built into it.</p>
+          <p>The chart connects training to skills, so the discussion can move from "Who finished the course?" to "What can our people do now, and what should they learn next?"</p></div></div>
+
+          <div><div><p class="org">Higher education technology</p><h3>AI question generation inside Canvas</h3></div>
+          <div><p>Writing good questions takes teachers a lot of time. I led the creation of an Automatic Question Generator that works within Instructure Canvas, the LMS they already use, so there is no separate tool to learn.</p>
+          <p>Alongside it, I led custom integrations between LMS, student record and ERP systems, and LTI 1.3 connectors that deliver content across platforms.</p></div></div>
+
+          <div><div><p class="org">Professional education</p><h3>A classroom business that learned to teach online</h3></div>
+          <div><p>The company taught in classrooms and needed to teach online. I built the learning platform from scratch, hosted it on AWS, and connected class scheduling to the Salesforce and Vtiger systems its teams used.</p>
+          <p>We also brought in courses from an international library and adapted them for Indian learners. Work with outside vendors added four fully self-paced courses.</p></div></div>
+
+          <div><div><p class="org">Corporate training</p><h3>ERP training at a lower cost</h3></div>
+          <div><p>Teaching people to use an ERP system can be expensive when every batch needs a trainer. I advised on the LMS implementation and the training itself, using Moodle and Articulate Storyline. Training costs came down significantly.</p></div></div>
         </div>
       </div></section>
       <section class="b"><div class="in">
-        <h2>Selected work</h2>
-        <div class="lead-work">
-          <div><p class="org">Engineering education, MagicMarks at Dragonfly Education</p>
-          <h3>5,000+ engineering videos from one production pipeline</h3></div>
-          <div><p>I defined the production process behind MagicMarks, a library of animated video lessons for B.Tech students. The pipeline took each topic from instructional design to content visualisation and finished video, so thousands of lessons could be built the same way.</p>
-          <p>The lessons use 2D animation and English voice-over, and cover first-year, civil, mechanical, and electrical and electronics engineering.</p>
-          <p><a class="t" href="https://www.youtube.com/user/dragonflyeducation">Watch MagicMarks on YouTube</a></p></div>
-        </div>
-        <div class="work">
-          <div><p class="org">Government</p><h3>An LMS built around competencies</h3><p>Developed a learning management system with a competency chart, so training could be tied to the skills employees needed.</p></div>
-          <div><p class="org">Global online education</p><h3>1,500 videos localised in two months</h3><p>Managed the language localisation project that redeveloped 1,500 videos for learners in another language.</p></div>
-          <div><p class="org">Higher education technology</p><h3>AI question generation inside Canvas</h3><p>Led the creation of an Automatic Question Generator within Instructure Canvas LMS, along with LTI 1.3 connectors and links between LMS, student record and ERP systems.</p></div>
-          <div><p class="org">Professional education</p><h3>From classrooms to online courses</h3><p>Built the online learning platform from scratch, connected its scheduling to Salesforce and Vtiger, and led the designers and writers who moved teaching online.</p></div>
-          <div><p class="org">Business school</p><h3>Online learning for working professionals</h3><p>Ran and improved the Moodle LMS, created online courses for the professional MBA programme, and set up a separate in-house LMS for employee training.</p></div>
-          <div><p class="org">Corporate training</p><h3>Lower training costs</h3><p>Advised on LMS implementation and ERP training using Moodle and Articulate Storyline, which cut the cost of training.</p></div>
+        <h2>How I approach a project</h2>
+        <p class="intro">I have worked on more than 15 LMS implementations in India and abroad, and on multilateral projects where partners, vendors and technology teams had to move together. The tools change each time. These habits stay.</p>
+        <div class="svc">
+          <div><h3>Start with the learner's day</h3><p>Before we discuss features, I want to know who will use the system, when, on what device and with how much time. A sales manager on the road and a student in a hostel need different things.</p></div>
+          <div><h3>Agree what success looks like</h3><p>We write down what should be different after six months, in words everyone understands. It makes later decisions easier, including what to leave out.</p></div>
+          <div><h3>Give every decision an owner</h3><p>On large projects, people usually know who is doing the work. I also make sure they know who has the final word on content, technology, budget and launch.</p></div>
+          <div><h3>Prove it small, then repeat</h3><p>One course, one department or one country goes first, all the way to the end. What we learn there becomes the method for everyone who follows.</p></div>
+          <div><h3>Prepare the people early</h3><p>Teachers and administrators should meet the system before launch day, and have a say in it. A platform succeeds when the people using it feel it is theirs.</p></div>
+          <div><h3>Lead through others</h3><p>I have managed teams of more than 100 people. At that size my job is to make the goal clear, remove what is in the way and let good people do good work.</p></div>
         </div>
       </div></section>
       <section class="b ai"><div class="in split">
-        <h2>What I think about AI</h2>
-        <div>
-          <p class="say">AI should give teachers time back, not replace them.</p>
-          <p>Many people are afraid of AI. After building more than 20 AI apps and automations, I believe it is good for people when we use it well. On this site I write about learning, teaching and technology, and I take the worries as seriously as the benefits.</p>
+        <h2>What I believe</h2>
+        <div class="beliefs">
+          <p class="say">Good technology gives a teacher more time to teach.</p>
+          <h3>On learning</h3>
+          <p>Finishing a course and understanding it are two different things. People remember what they come back to, practise and use, so I plan for the weeks after a course as carefully as the course itself. Learners also start from different places, and a good system should notice that.</p>
+          <h3>On teachers</h3>
+          <p>A teacher can see that a talkative child has gone quiet today. That kind of attention is the heart of education. Technology should take care of the repetitive work around it, and teachers should be trained and confident before any new tool reaches their classroom.</p>
+          <h3>On AI</h3>
+          <p>I am hopeful about AI. It can help a teacher prepare faster, give a student one more explanation at ten at night, and bring good support to people who never had it. My test for any AI tool is one question: who is doing the thinking? When the learner still is, AI is helping.</p>
         </div>
       </div></section>
       <section class="b"><div class="in split">
-        <h2>What I know well</h2>
-        <dl class="know">
-          <div><dt>Platforms</dt><dd>Moodle, Totara, Open edX and Canvas, including hosting on AWS and Linux.</dd></div>
-          <div><dt>Integration</dt><dd>LTI 1.3, student record systems, ERP and CRM.</dd></div>
-          <div><dt>Learning design</dt><dd>Self-paced courses, Articulate Storyline templates, accessibility features and gamification.</dd></div>
-          <div><dt>Leadership</dt><dd>Teams of designers, writers and specialists, vendors, presales and product direction. I am Agile certified and hold an MBA in IT.</dd></div>
-        </dl>
-      </div></section>
-      <section class="b last"><div class="in split">
-        <h2>Career</h2>
-        <ol class="career">
-          <li><span class="yr">2024 to now</span><strong>AI and AI-first LMS lead</strong><span class="co">InstructoHub</span></li>
-          <li><span class="yr">From 2020</span><strong>Practice Head</strong><span class="co">LearningMate</span></li>
-          <li><span class="yr">2018 to 2020</span><strong>Senior Manager, e-Learning</strong><span class="co">EduPristine</span></li>
-          <li><span class="yr">2016 to 2018</span><strong>Independent EdTech consultant</strong><span class="co">Government, education and corporate projects</span></li>
-          <li><span class="yr">2014 to 2016</span><strong>Senior Manager, LMS</strong><span class="co">BRIDGE School of Management</span></li>
-          <li><span class="yr">2010 to 2014</span><strong>Operations Manager</strong><span class="co">Dragonfly Education, including the MagicMarks engineering videos</span></li>
-          <li><span class="yr">2008 to 2009</span><strong>System Administrator</strong><span class="co">New Horizons India</span></li>
-          <li><span class="yr">2006 to 2008</span><strong>Hardware and Network Engineer</strong><span class="co">Educomp Solutions</span></li>
-        </ol>
+        <h2>Where I can help</h2>
+        <div>
+          <dl class="know">
+            <div><dt>LMS strategy</dt><dd>Choosing a platform, planning the rollout and getting people to use it. I work with Moodle, Totara, Open edX and Canvas.</dd></div>
+            <div><dt>AI in learning</dt><dd>Custom apps and automations for teachers, content teams and administrators, from question generation to data analytics.</dd></div>
+            <div><dt>Integration</dt><dd>Connecting an LMS with student records, ERP and CRM systems, including LTI 1.3 and hosting on AWS and Linux.</dd></div>
+            <div><dt>Course design</dt><dd>Turning classroom programmes into online courses, with Articulate Storyline templates, accessibility features and gamification.</dd></div>
+            <div><dt>Large projects</dt><dd>Bringing clients, vendors and delivery teams behind one plan, across K-12, higher education, corporate training and government.</dd></div>
+          </dl>
+          <p class="past">I am Agile certified and hold an MBA in IT. Along the way I have worked with LearningMate, EduPristine, BRIDGE School of Management, Dragonfly Education, New Horizons India and Educomp Solutions.</p>
+        </div>
       </div></section>
       <section class="b tint end"><div class="in">
         <div><h2>Let's build something that works</h2>
