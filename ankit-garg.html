@@ -129,6 +129,11 @@
     .ag .end { margin-top: 56px; margin-bottom: 40px; padding: 40px 0; background: #f4f2fa; }
     .ag .end .btns a { border-color: #2b215f; color: #2b215f; }
     .ag .end .btns a.main { background: #2b215f; color: #fff; }
+    @media (min-width: 701px) {
+      .ag .hero .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: start; }
+      .ag .hero .in > * { grid-column: 1; }
+      .ag .hero .face { grid-column: 2; grid-row: 1 / span 3; align-self: center; width: clamp(180px, 24vw, 280px); height: clamp(180px, 24vw, 280px); margin: 0; }
+    }
     @media (max-width: 700px) { .ag .btns { flex-wrap: nowrap; gap: 8px; } .ag .btns a.main { padding: 10px 12px; gap: 8px; font-size: 15px; white-space: nowrap; } .ag .btns a.ico { width: 44px; height: 44px; flex: none; } .ag .hero .face { width: 120px; height: 120px; } .ag .hero { padding: 110px 0 40px; } .ag .hero h1 { font-size: 31px; } .ag .hero .lead { font-size: 17px; } .ag .facts { grid-template-columns: 1fr 1fr; gap: 24px; } .ag .work { grid-template-columns: 1fr; gap: 24px; } .ag h2 { font-size: 25px; } .ag .career li { grid-template-columns: 1fr; gap: 0; } }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16722568718"></script>
