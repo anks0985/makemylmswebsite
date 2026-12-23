@@ -68,33 +68,126 @@
 }
   </script>
   <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
   <link rel="stylesheet" href="/assets/css/animate.css">
   <link rel="stylesheet" href="/assets/sass/main.css">
   <style>
-    .post { max-width: 1140px; margin: 0 auto; padding: 170px 15px 64px; font-size: 18px; line-height: 1.5; color: #444; }
-    .post .hero { display: block; width: 100%; height: auto; border-radius: 10px; margin: 0 0 26px; }
-    @media (min-width: 701px) { .post .hero { aspect-ratio: 1140 / 420; object-fit: cover; object-position: 50% 50%; } }
-    .post h1 { font-size: 46px; line-height: 1.2; font-weight: 700; color: #2b215f; text-align: left; margin: 0 0 14px; }
-    .post h2 { font-size: 30px; line-height: 1.3; font-weight: 700; color: #2b215f; text-align: left; margin: 30px 0 10px; }
-    .post h3 { font-size: 23px; line-height: 1.35; font-weight: 700; color: #2b215f; text-align: left; margin: 20px 0 6px; }
-    .post blockquote { background: #f4f2fa; border-left: 4px solid #2b215f; margin: 18px 0; padding: 14px 20px; font-size: inherit; }
-    .post blockquote p { margin: 0; }
-    .post table { width: 100%; border-collapse: collapse; margin: 0 0 22px; font-size: 16px; line-height: 1.5; }
-    .post th, .post td { border: 1px solid #e2dfee; padding: 10px 14px; text-align: left; vertical-align: top; }
-    .post th { background: #f4f2fa; color: #2b215f; }
-    .post ul, .post ol { margin: 0 0 10px; padding-left: 26px; }
-    .post ul { list-style: disc; } .post ol { list-style: decimal; }
-    .post li { display: list-item; list-style: inherit; font-size: inherit; line-height: inherit; color: inherit; margin: 0 0 4px; }
-    .post p { font-size: inherit; line-height: inherit; color: inherit; margin: 0 0 10px; }
-    .post strong { color: #2b215f; }
-    .post .byline { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #666; margin-bottom: 24px; }
-    .post .av { flex: none; width: 48px; height: 48px; max-width: none; border-radius: 50%; object-fit: cover; }
-    .post a { color: #2b215f; text-decoration: underline; }
-    .post .about { border-top: 1px solid #e2dfee; margin-top: 44px; padding-top: 24px; font-size: 16px; }
-    @media (max-width: 991px) { .post { padding-top: 130px; } }
-    @media (max-width: 700px) { .post { font-size: 17px; padding-left: 24px; padding-right: 24px; padding-top: 105px; } .post h1 { font-size: 30px; } .post h2 { font-size: 23px; }  .post table { font-size: 16px; } }
+    .bl { --ink: #2b215f; --txt: #3f3d4a; --mut: #6b6880; --line: #e7e3ef; --cream: #fbf4ec; --accent: #e8590c; --soft: #f5f3fa; color: var(--txt); }
+    .bl a { color: var(--ink); }
+    .bl-wrap { max-width: 1140px; margin: 0 auto; padding: 0 15px; }
+    .bl-progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 50; pointer-events: none; }
+    .bl-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #e91e63, var(--accent)); }
+    .bl-hero { background: var(--cream); padding: 165px 0 56px; border-bottom: 1px solid #f1e6d8; }
+    .bl-hero-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .crumbs { font-size: 14px; color: var(--mut); margin-bottom: 16px; }
+    .crumbs a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .crumbs span { margin: 0 8px; }
+    .bl h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 46px; line-height: 1.12; color: var(--ink); margin: 0 0 16px; text-align: left; text-wrap: balance; }
+    .dek { font-size: 19px; line-height: 1.55; color: var(--txt); margin: 0 0 24px; }
+    .meta { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+    .meta .av { width: 52px; height: 52px; max-width: none; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(43,33,95,.15); }
+    .meta a { font-weight: 700; text-decoration: none; display: block; }
+    .meta small { font-size: 14px; color: var(--mut); }
+    .bl-hero-img img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 18px 40px rgba(43,33,95,.16); }
+    .bl-wrap.bl-grid { display: grid; grid-template-columns: minmax(0, 720px) 280px; justify-content: space-between; gap: 56px; padding-top: 48px; padding-bottom: 64px; }
+    .bl-body { font-size: 18px; line-height: 1.65; }
+    .bl-body > p, .bl-body p { margin: 0 0 16px; font-size: inherit; line-height: inherit; color: inherit; }
+    .bl-body strong { color: var(--ink); }
+    .bl-body h2 { font-size: 30px; line-height: 1.25; font-weight: 700; color: var(--ink); margin: 52px 0 16px; text-align: left; scroll-margin-top: 150px; }
+    .bl-body h3 { font-size: 21px; line-height: 1.35; font-weight: 700; color: var(--ink); margin: 30px 0 8px; text-align: left; }
+    .bl-body h2.layer { display: flex; align-items: center; gap: 16px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .badge { flex: none; width: 54px; height: 54px; border-radius: 14px; background: var(--ink); color: #fff; font: 400 30px/54px "DM Serif Display", Georgia, serif; text-align: center; }
+    .layer small { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+    .bl-body ul, .bl-body ol { margin: 0 0 16px; padding-left: 24px; }
+    .bl-body ul { list-style: disc; } .bl-body li { display: list-item; list-style: inherit; margin: 0 0 6px; font-size: inherit; line-height: inherit; color: inherit; }
+    .c-lab { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .c-card { border-radius: 14px; padding: 20px 24px; margin: 26px 0; }
+    .c-card p { margin: 0 !important; }
+    .c-key { background: var(--ink); color: #fff; font-size: 19px; }
+    .c-key strong, .c-key p { color: #fff; } .c-key .c-lab { color: #ffb38a; }
+    .c-note { background: #fff7ef; border: 1px solid #f6d9bf; }
+    .c-take { position: relative; background: var(--cream); border: 1px solid #f1e3d1; font-family: "DM Serif Display", Georgia, serif; font-size: 27px; line-height: 1.3; color: var(--ink); padding: 30px 32px 30px 76px; }
+    .c-take p { color: var(--ink); }
+    .c-q { position: absolute; left: 24px; top: 8px; font-size: 76px; line-height: 1; color: var(--accent); }
+    .learn { background: var(--soft); border-radius: 14px; padding: 18px 24px 8px; margin: 22px 0 8px; }
+    .bl-body .ticks { list-style: none; padding: 0; }
+    .bl-body .ticks li { list-style: none; position: relative; padding-left: 30px; margin-bottom: 8px; }
+    .ticks li::before { content: ""; position: absolute; left: 0; top: 5px; width: 19px; height: 19px; border-radius: 50%; background: #2e9e6b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0 22px; }
+    .tile { border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 12px; padding: 16px 18px; font-size: 16px; line-height: 1.5; background: #fff; }
+    .tile b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 6px; }
+    .qgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 20px 0 22px; }
+    .qcard { position: relative; background: var(--soft); border-radius: 12px; padding: 18px 20px 18px 66px; font-size: 16px; line-height: 1.5; }
+    .qcard i { position: absolute; left: 18px; top: 16px; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: var(--accent); font: 400 20px/34px "DM Serif Display", Georgia, serif; text-align: center; box-shadow: 0 1px 4px rgba(43,33,95,.12); }
+    .qcard b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
+    .tbl { overflow-x: auto; margin: 20px 0 22px; border: 1px solid var(--line); border-radius: 14px; }
+    .tbl table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+    .tbl th { background: var(--soft); color: var(--ink); text-align: left; padding: 12px 18px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    .tbl td { padding: 14px 18px; border-top: 1px solid var(--line); vertical-align: top; }
+    .tbl td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .tbl tr:nth-child(n) td:first-child::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: middle; }
+    .faqs { margin-top: 16px; }
+    .faq { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; background: #fff; }
+    .faq summary { cursor: pointer; list-style: none; padding: 16px 52px 16px 20px; font-weight: 700; color: var(--ink); position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 400; color: var(--accent); }
+    .faq[open] summary::after { content: "–"; }
+    .faq p { padding: 0 20px 16px; margin: 0 !important; }
+    .share { display: flex; align-items: center; gap: 10px; margin: 40px 0 0; }
+    .share > span { font-size: 14px; font-weight: 700; color: var(--mut); margin-right: 4px; }
+    .share a, .share button { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); fill: var(--ink); cursor: pointer; padding: 0; transition: background .15s, color .15s; }
+    .share a:hover, .share button:hover { background: var(--ink); color: #fff; fill: #fff; }
+    .share svg { width: 18px; height: 18px; }
+    .share em { position: absolute; bottom: 46px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font: 600 12px/1 "Open Sans", sans-serif; padding: 6px 8px; border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
+    .share button.done em { opacity: 1; }
+    .author { display: flex; gap: 22px; align-items: flex-start; margin-top: 28px; padding: 26px; border-radius: 16px; background: var(--soft); }
+    .author img { flex: none; width: 88px; height: 88px; max-width: none; border-radius: 50%; object-fit: cover; }
+    .author b { display: block; font-size: 20px; margin-bottom: 4px; } .author b a { text-decoration: none; }
+    .author p { font-size: 16px; line-height: 1.55; margin: 0 0 10px !important; }
+    .author .more { font-size: 15px; font-weight: 700; }
+    .bl-side .side-in { position: sticky; top: 150px; }
+    .toc { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); counter-reset: t; }
+    .toc li { list-style: none; margin: 0; }
+    .toc a { display: block; padding: 7px 0 7px 16px; margin-left: -2px; border-left: 2px solid transparent; font-size: 15px; line-height: 1.4; color: var(--mut); text-decoration: none; transition: color .15s, border-color .15s; }
+    .toc a:hover { color: var(--ink); }
+    .toc a.on { color: var(--ink); font-weight: 700; border-left-color: var(--accent); }
+    .bl-side .share { margin-top: 28px; flex-wrap: wrap; }
+    .toc-m { display: none; }
+    .bl-next { background: var(--ink); padding: 36px 0; }
+    .next-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .next-in b { color: #fff; font-size: 22px; } .next-in .c-lab { color: #ffb38a; }
+    .bl .btn { display: inline-block; background: #e91e63; color: #fff; border-radius: 30px; padding: 12px 26px; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .bl .btn:hover { background: #fff; color: #e91e63; }
+    @media (max-width: 1499px) { .bl-hero { padding-top: 130px; } }
+    @media (max-width: 1199px) { .bl-wrap.bl-grid { grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; } .bl h1 { font-size: 40px; } }
+    @media (max-width: 991px) {
+      .bl-hero { padding: 110px 0 40px; }
+      .bl-hero-in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .bl-wrap.bl-grid { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
+      .bl-side { display: none; }
+      .toc-m { display: block; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 26px; background: #fff; }
+      .toc-m summary { cursor: pointer; padding: 14px 18px; font-weight: 700; color: var(--ink); }
+      .toc-m ol { margin: 0; padding: 0 18px 12px 38px; font-size: 16px; }
+      .toc-m li { margin-bottom: 6px; }
+      .toc-m a { text-decoration: none; }
+    }
+    @media (max-width: 700px) {
+      .bl-wrap { padding: 0 20px; }
+      .bl-hero { padding: 90px 0 32px; }
+      .bl h1 { font-size: 32px; }
+      .dek { font-size: 17px; }
+      .bl-body { font-size: 17px; }
+      .bl-body h2 { font-size: 25px; margin-top: 40px; }
+      .badge { width: 44px; height: 44px; font-size: 24px; line-height: 44px; border-radius: 12px; }
+      .tiles, .qgrid { grid-template-columns: minmax(0, 1fr); }
+      .c-take { font-size: 22px; padding: 24px 22px 24px 58px; }
+      .c-q { left: 16px; font-size: 60px; }
+      .tbl td:first-child { white-space: normal; }
+      .author { flex-direction: column; gap: 14px; padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .bl * { transition: none !important; } }
   </style>
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16722568718"></script>
   <script>
@@ -159,50 +252,53 @@
       </nav>
     </div>
   </header>
-  <main>
-    <article class="post">
-      <h1>Learning a skill is only the start: three layers that build real expertise</h1>
-      <p class="byline"><img class="av" src="/assets/images/ankit-garg-white-shirt.jpg" alt="Ankit Garg, EdTech and LMS consultant" title="Ankit Garg" width="400" height="400"><span>By <a href="/ankit-garg.html" rel="author">Ankit Garg</a> · <time datetime="2026-12-23">23 December 2026</time></span></p>
-      <img class="hero" src="/assets/images/three-layers-of-expertise.jpg" alt="Stacked blocks showing that a skill is the base, with domain, who you work for and project scale as the three layers above it." width="1536" height="806">
+  <main class="bl">
+    <div class="bl-progress" aria-hidden="true"><span></span></div>
+    <section class="bl-hero">
+      <div class="bl-wrap bl-hero-in">
+        <div class="bl-hero-txt">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/blogs/">Blogs/Articles</a><span>›</span>Learning and expertise</nav>
+          <h1>Learning a skill is only the start: three layers that build real expertise</h1>
+          <p class="dek">The same skill needs different knowledge in every domain, organisation and project scale. Learn the three layers of expertise and how to plan for them.</p>
+          <div class="meta"><img class="av" src="/assets/images/ankit-garg-white-shirt.jpg" alt="Ankit Garg, EdTech and LMS consultant" title="Ankit Garg" width="400" height="400"><span><a href="/ankit-garg.html" rel="author">Ankit Garg</a><small><time datetime="2026-12-23">23 December 2026</time> · 5 min read</small></span></div>
+        </div>
+        <div class="bl-hero-img"><img class="hero" src="/assets/images/three-layers-of-expertise.jpg" alt="Stacked blocks showing that a skill is the base, with domain, who you work for and project scale as the three layers above it." width="1536" height="806"></div>
+      </div>
+    </section>
+    <div class="bl-wrap bl-grid">
+      <article class="bl-body" id="introduction">
+        <details class="toc-m"><summary>On this page</summary><ol><li><a href="#introduction">Introduction</a></li><li><a href="#layer-1-your-domain">Layer 1: Your domain</a></li><li><a href="#layer-2-who-you-work-for">Layer 2: Who you work for</a></li><li><a href="#layer-3-the-scale-of-your-project">Layer 3: The scale of your project</a></li><li><a href="#four-questions-to-plan-your-next-learning">Four questions to plan your next learning</a></li><li><a href="#why-one-course-for-everyone-can-t-keep-up">Why one course for everyone can&#x27;t keep up</a></li><li><a href="#key-takeaway">Key takeaway</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></details>
 <p>Two developers know PHP equally well. One builds software for a hospital, and the other builds an online store for a fashion brand.</p>
 <p>On paper, they have the same skill. On the ground, one must understand patients, records and privacy, while the other must understand sizes, seasons and returns.</p>
 <p>Most learning plans stop at the skill. The part that makes someone an expert usually comes after it.</p>
-<blockquote>
-<p><strong>Key point:</strong> Expertise is a skill plus three layers of context: your domain, who you work for, and the scale of your project.</p>
-</blockquote>
+<div class="c-card c-key"><span class="c-lab">Key point</span><p>Expertise is a skill plus three layers of context: your domain, who you work for, and the scale of your project.</p></div>
 <p>Learning isn't limited to schools, colleges or universities. It also doesn't stop at general skills like writing, listening, technology or teaching. Those skills open the door, and context decides how far you go inside.</p>
-<h2>Layer 1: Your domain</h2>
+<h2 id="layer-1-your-domain" class="layer"><span class="badge">1</span><span><small>Layer 1</small>Your domain</span></h2>
 <p>Even a .NET or PHP developer needs domain-specific knowledge to build the right solution. The code can run perfectly and still solve the wrong problem, because nobody explained how the work is really done.</p>
 <p>The same goes for a writer. Writing for higher education is completely different from writing for the fashion industry. A university reader may look for evidence, structure and eligibility rules, while a fashion reader may look for mood, trend and timing.</p>
 <p>Good grammar helps in both. It isn't enough for either.</p>
-<p><strong>What to learn at this layer:</strong></p>
-<ul>
+<div class="learn"><span class="c-lab">What to learn at this layer</span><ul class="ticks">
 <li>The words people in the field use every day</li>
 <li>The rules they must follow</li>
 <li>What a good result looks like to them</li>
-</ul>
-<h2>Layer 2: Who you work for</h2>
+</ul></div>
+<h2 id="layer-2-who-you-work-for" class="layer"><span class="badge">2</span><span><small>Layer 2</small>Who you work for</span></h2>
 <p>Now keep the skill and the domain the same, and change only the employer. Your learning needs shift again.</p>
-<ul>
-<li><strong>Working independently:</strong> You also need to find clients, price your work, define the scope and manage your own time.</li>
-<li><strong>At a startup:</strong> You cover several roles, decide with little information and learn while doing.</li>
-<li><strong>Inside a large enterprise:</strong> You work with processes, approvals, security reviews and many teams who depend on each other.</li>
-</ul>
+<div class="tiles"><div class="tile"><b>Working independently</b><span>You also need to find clients, price your work, define the scope and manage your own time.</span></div><div class="tile"><b>At a startup</b><span>You cover several roles, decide with little information and learn while doing.</span></div><div class="tile"><b>Inside a large enterprise</b><span>You work with processes, approvals, security reviews and many teams who depend on each other.</span></div></div>
 <p>None of these is better than the others. They are three different classrooms.</p>
 <p>This is why a strong performer can struggle for a few months after changing jobs. The skill is still there. The person is learning a new layer, and a good manager plans for that.</p>
-<p><strong>What to learn at this layer:</strong></p>
-<ul>
+<div class="learn"><span class="c-lab">What to learn at this layer</span><ul class="ticks">
 <li>How decisions are made, and who signs off</li>
 <li>What you are expected to handle on your own</li>
 <li>How success is measured</li>
-</ul>
-<h2>Layer 3: The scale of your project</h2>
+</ul></div>
+<h2 id="layer-3-the-scale-of-your-project" class="layer"><span class="badge">3</span><span><small>Layer 3</small>The scale of your project</span></h2>
 <p>This is the layer people often notice last, and it can be the most expensive one to miss.</p>
 <p>The moment you move from a local project to a state-level, national or multi-country government initiative, the level of expertise required changes completely.</p>
 
 
 <p>Take one simple requirement: "Train our teachers on a digital tool." Look at what happens to it as the scale grows.</p>
-<table>
+<div class="tbl"><table>
 <thead>
 <tr>
 <th>Scale</th>
@@ -227,27 +323,19 @@
 <td>Different data laws, different school systems, and partners who must all agree</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The subject of the training hasn't changed. Almost everything around it has.</p>
-<blockquote>
-<p><strong>Ground reality:</strong> In a large tender, one line such as "the platform must support all users" can hide months of work. Reading that line correctly is a skill in itself, and a general project management course may never teach it.</p>
-</blockquote>
-<p><strong>What to learn at this layer:</strong></p>
-<ul>
+<div class="c-card c-note"><span class="c-lab">Ground reality</span><p>In a large tender, one line such as "the platform must support all users" can hide months of work. Reading that line correctly is a skill in itself, and a general project management course may never teach it.</p></div>
+<div class="learn"><span class="c-lab">What to learn at this layer</span><ul class="ticks">
 <li>Planning, governance and procurement</li>
 <li>Language, access and data rules</li>
 <li>How to keep quality steady when you can't be in every room</li>
-</ul>
-<h2>Four questions to plan your next learning</h2>
+</ul></div>
+<h2 id="four-questions-to-plan-your-next-learning">Four questions to plan your next learning</h2>
 <p>Before you choose your next course, answer these:</p>
-<ol>
-<li><strong>Skill:</strong> What do I want to be able to do?</li>
-<li><strong>Domain:</strong> Which field will I do it in, and what don't I know about it yet?</li>
-<li><strong>Employer:</strong> Who will I do it for, and how do they work?</li>
-<li><strong>Scale:</strong> How many people, places and partners will it touch?</li>
-</ol>
+<div class="qgrid"><div class="qcard"><i>1</i><b>Skill</b><span>What do I want to be able to do?</span></div><div class="qcard"><i>2</i><b>Domain</b><span>Which field will I do it in, and what don't I know about it yet?</span></div><div class="qcard"><i>3</i><b>Employer</b><span>Who will I do it for, and how do they work?</span></div><div class="qcard"><i>4</i><b>Scale</b><span>How many people, places and partners will it touch?</span></div></div>
 <p>If you lead a team, ask the same four questions for each person. Two people with the same job title may need very different learning.</p>
-<h2>Why one course for everyone can't keep up</h2>
+<h2 id="why-one-course-for-everyone-can-t-keep-up">Why one course for everyone can't keep up</h2>
 <p>Let us do a simple calculation. Take 10 skills, 10 domains, 3 types of employer and 4 project scales. That already gives 1,200 combinations.</p>
 <p>Nobody has the time or budget to build courses by hand for every niche. So the usual answer is one general course, and people are left to work out the context alone.</p>
 <h3>Generating content is only half the answer</h3>
@@ -255,28 +343,30 @@
 <p>Standards don't solve this either. SCORM can package a course and report who completed it. LTI 1.3 can connect a learning tool to your platform securely. Neither one knows whether the learner is joining a startup or preparing for a national rollout.</p>
 <h3>What an AI-first LMS should do</h3>
 <p>Digital learning needs to be smart and self-adaptive. An AI-first learning management system (LMS) should do three things:</p>
-<ul>
-<li><strong>Understand the context:</strong> Know the learner's skill, domain, employer and project scale.</li>
-<li><strong>Create on the fly:</strong> Generate tailored content, bite-sized learning nuggets and assessments for that need.</li>
-<li><strong>Keep adjusting:</strong> Recommend the next step from what the learner does, not from a fixed list.</li>
-</ul>
+<div class="tiles"><div class="tile"><b>Understand the context</b><span>Know the learner's skill, domain, employer and project scale.</span></div><div class="tile"><b>Create on the fly</b><span>Generate tailored content, bite-sized learning nuggets and assessments for that need.</span></div><div class="tile"><b>Keep adjusting</b><span>Recommend the next step from what the learner does, not from a fixed list.</span></div></div>
 <p>People still matter here. Someone who knows the field should check what the AI creates, because context is exactly where a small mistake can cost the most.</p>
-<h2>Key takeaway</h2>
-<blockquote>
-<p>A skill tells people what you can do. Context tells them where, for whom and at what scale you can do it well.</p>
-</blockquote>
+<h2 id="key-takeaway">Key takeaway</h2>
+<div class="c-card c-take"><span class="c-q">“</span><p>A skill tells people what you can do. Context tells them where, for whom and at what scale you can do it well.</p></div>
 <p>Before you approve the next training plan, add three columns beside the skill: domain, employer and scale. The gaps will show you what to teach first.</p>
-<h2>Frequently asked questions</h2>
-<h3>What are the three layers of expertise?</h3>
-<p>They are your domain, the type of organisation you work for, and the scale of your project. Together, they decide what you need to learn beyond the skill itself.</p>
-<h3>Why does a developer need domain knowledge?</h3>
-<p>A developer builds solutions for real work. Without knowing the field's rules, language and daily problems, it is easy to build something that runs well but doesn't help the people using it.</p>
-<h3>How does project scale change learning needs?</h3>
-<p>A larger project brings more languages, partners, rules and risks. The core skill stays the same, but planning, governance and communication become much more important.</p>
-<h3>What is self-adaptive learning?</h3>
-<p>It is digital learning that changes with the learner. The content, assessments and recommendations adjust to the person's needs and progress, instead of being the same for everyone.</p>
-      <p class="about"><a href="/ankit-garg.html">Ankit Garg</a> has worked in education technology for 20 years and is the founder of Make My LMS. Connect on <a href="https://www.linkedin.com/in/ankitgarg3/">LinkedIn</a>.</p>
-    </article>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<div class="faqs"><details class="faq"><summary>What are the three layers of expertise?</summary><p>They are your domain, the type of organisation you work for, and the scale of your project. Together, they decide what you need to learn beyond the skill itself.</p></details><details class="faq"><summary>Why does a developer need domain knowledge?</summary><p>A developer builds solutions for real work. Without knowing the field's rules, language and daily problems, it is easy to build something that runs well but doesn't help the people using it.</p></details><details class="faq"><summary>How does project scale change learning needs?</summary><p>A larger project brings more languages, partners, rules and risks. The core skill stays the same, but planning, governance and communication become much more important.</p></details><details class="faq"><summary>What is self-adaptive learning?</summary><p>It is digital learning that changes with the learner. The content, assessments and recommendations adjust to the person's needs and progress, instead of being the same for everyone.</p></details></div>
+        <div class="share"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmakemylms.com%2Fblogs%2Fthree-layers-of-expertise.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmakemylms.com%2Fblogs%2Fthree-layers-of-expertise.html&amp;text=Learning%20a%20skill%20is%20only%20the%20start%3A%20three%20layers%20that%20build%20real%20expertise" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.82l4.71 6.23 5.46-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg></a><a href="https://api.whatsapp.com/send?text=Learning%20a%20skill%20is%20only%20the%20start%3A%20three%20layers%20that%20build%20real%20expertise%20https%3A%2F%2Fmakemylms.com%2Fblogs%2Fthree-layers-of-expertise.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.43 9.43 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.8.7.7 5.8.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.4l5.81-1.52a11.33 11.33 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></svg></a><button type="button" class="copy" data-url="https://makemylms.com/blogs/three-layers-of-expertise.html" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><em>Copied</em></button></div>
+        <div class="author">
+          <img src="/assets/images/ankit-garg-white-shirt.jpg" alt="Ankit Garg" width="400" height="400" loading="lazy">
+          <div><span class="c-lab">About the author</span><b><a href="/ankit-garg.html">Ankit Garg</a></b><p>Ankit has worked in education technology for 20 years, from classroom content to national-scale learning platforms, and is the founder of Make My LMS.</p><a class="more" href="https://www.linkedin.com/in/ankitgarg3/" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
+        </div>
+      </article>
+      <aside class="bl-side">
+        <div class="side-in">
+          <span class="c-lab">On this page</span>
+          <ol class="toc"><li><a href="#introduction">Introduction</a></li><li><a href="#layer-1-your-domain">Layer 1: Your domain</a></li><li><a href="#layer-2-who-you-work-for">Layer 2: Who you work for</a></li><li><a href="#layer-3-the-scale-of-your-project">Layer 3: The scale of your project</a></li><li><a href="#four-questions-to-plan-your-next-learning">Four questions to plan your next learning</a></li><li><a href="#why-one-course-for-everyone-can-t-keep-up">Why one course for everyone can&#x27;t keep up</a></li><li><a href="#key-takeaway">Key takeaway</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol>
+          <div class="share"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmakemylms.com%2Fblogs%2Fthree-layers-of-expertise.html" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmakemylms.com%2Fblogs%2Fthree-layers-of-expertise.html&amp;text=Learning%20a%20skill%20is%20only%20the%20start%3A%20three%20layers%20that%20build%20real%20expertise" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.82l4.71 6.23 5.46-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg></a><a href="https://api.whatsapp.com/send?text=Learning%20a%20skill%20is%20only%20the%20start%3A%20three%20layers%20that%20build%20real%20expertise%20https%3A%2F%2Fmakemylms.com%2Fblogs%2Fthree-layers-of-expertise.html" target="_blank" rel="noopener" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.43 9.43 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.8.7.7 5.8.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.4l5.81-1.52a11.33 11.33 0 0 0 5.43 1.38h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></svg></a><button type="button" class="copy" data-url="https://makemylms.com/blogs/three-layers-of-expertise.html" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><em>Copied</em></button></div>
+        </div>
+      </aside>
+    </div>
+    <section class="bl-next">
+      <div class="bl-wrap"><div class="next-in"><div><span class="c-lab">Keep reading</span><b>More articles on learning, teaching, EdTech and AI</b></div><a class="btn" href="/blogs/">See all Blogs/Articles</a></div></div>
+    </section>
   </main>
   <footer>
     <div class="container">
@@ -373,6 +463,21 @@
         scrollbarPosition: "outside"
       });
     });
+  </script>
+  <script>
+  (function () {
+    var bar = document.querySelector('.bl-progress span'), body = document.querySelector('.bl-body');
+    function prog() { var r = body.getBoundingClientRect(), h = r.height - innerHeight; var p = h > 0 ? Math.min(1, Math.max(0, -r.top / h)) : 1; bar.style.width = (p * 100) + '%'; }
+    addEventListener('scroll', prog, { passive: true }); addEventListener('resize', prog); prog();
+    var links = [].slice.call(document.querySelectorAll('.toc a'));
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    function spy() { var y = 170, cur = 0; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top - y <= 0) cur = i; }); links.forEach(function (a, i) { a.classList.toggle('on', i === cur); }); }
+    addEventListener('scroll', spy, { passive: true }); spy();
+    document.querySelectorAll('.toc-m a').forEach(function (a) { a.addEventListener('click', function () { a.closest('details').open = false; }); });
+    document.querySelectorAll('.share .copy').forEach(function (b) { b.addEventListener('click', function () {
+      var u = b.getAttribute('data-url'), done = function () { b.classList.add('done'); setTimeout(function () { b.classList.remove('done'); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(u).then(done, done); else done(); }); });
+  })();
   </script>
 </body>
 
