@@ -2845,4 +2845,39 @@ footer ul.social li a:hover svg {
   background-color: #cccccc;
 }
 
+/* Main menu: keep six items on one line on desktop widths */
+@media screen and (min-width: 992px) {
+  header .navbar-nav > li > a,
+  header .menuright a {
+    white-space: nowrap;
+  }
+  header .menuright {
+    flex-wrap: nowrap;
+  }
+}
+
+@media screen and (min-width: 1500px) and (max-width: 1799px) {
+  header .navbar .navbar-nav > li {
+    margin: 0 2rem;
+  }
+}
+
+@media screen and (min-width: 1200px) and (max-width: 1365px) {
+  header .navbar .navbar-brand {
+    width: 220px;
+  }
+  header .navbar .navbar-nav > li {
+    margin: 0 1.2rem;
+  }
+}
+
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+  header .navbar .navbar-nav > li {
+    margin: 0 0.6rem;
+  }
+  header .navbar .navbar-nav > li > a {
+    font-size: 1.2rem;
+  }
+}
+
 /*# sourceMappingURL=main.css.map */
