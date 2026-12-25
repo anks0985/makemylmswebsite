@@ -220,38 +220,39 @@
         MMLms Business system for a variety of use cases. If you are interested in getting early access, leave your
         details in the form below.</p>
       <div>
-        <div class="joinformwraper">
+        <form class="joinformwraper" id="enquiry-form" novalidate>
           <div class="contactform" id="contactform">
             <div class="text-wrap">
-              <input type="text" name="name" id="name" class="inputText" required />
+              <input type="text" name="Business name" id="name" class="inputText" required />
               <span class="floating-label">Business Name<small>*</small></span>
               <span class="error" id="name-error"></span>
             </div>
             <div class="text-wrap">
-              <input type="text" name="email" id="email" class="inputText" required />
+              <input type="email" name="email" id="email" class="inputText" required />
               <span class="floating-label">Email<small>*</small></span>
               <span class="error" id="email-error"></span>
             </div>
             <div class="text-wrap">
-              <input type="text" name="phone" id="phone" class="inputText" required />
+              <input type="text" name="Phone" id="phone" class="inputText" required />
               <span class="floating-label">Phone</span>
               <span class="error" id="phone-error"></span>
             </div>
             <div class="text-wrap">
-              <input type="text" name="emvalue" id="emvalue" class="inputText" required />
+              <input type="text" name="Estimated monthly volume" id="emvalue" class="inputText" required />
               <span class="floating-label">Estimated Monthly Volume</span>
               <span class="error" id="emvalue-error"></span>
             </div>
             <div class="text-wrap">
-              <textarea type="text" rows="5" name="message" id="message" class="textareaText" required></textarea>
+              <textarea type="text" rows="5" name="Use case" id="message" class="textareaText" required></textarea>
               <span class="floating-label">Use Case</span>
               <span class="error" id="message-error"></span>
             </div>
+            <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
             <p id="mail-status" class="mt-0"></p>
-            <button name="submit" onclick="sendContact();">Let's Connect!</button>
+            <button type="submit">Let's Connect!</button>
           </div>
           <img src="assets/images/join-person.png" class="joinper" alt="">
-        </div>
+        </form>
       </div>
       <div class="bottomsurface"></div>
     </div>
@@ -343,6 +344,8 @@
   <script type="text/javascript" src="assets/js/jquery.mCustomScrollbar.js"></script>
   <script type="text/javascript" src="assets/js/wow.min.js"></script>
   <script type="text/javascript" src="assets/js/common.js"></script>
+  <script type="text/javascript" src="assets/js/enquiry-form.js"></script>
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
   <script>
     $(document).ready(function () {
       $(".scrollpart").mCustomScrollbar({
@@ -351,70 +354,6 @@
         scrollbarPosition: "outside"
       });
     });
-    function sendContact() {
-      var valid;
-      valid = validateContact();
-      var email = $("#email").val();
-      var name = $("#name").val();
-      var phone = $("#phone").val();
-      var emvalue = $("#emvalue").val();
-      var message = $("#message").val();
-
-      if (valid) {
-        $.ajax({
-          url: "joinlms.php",
-          data: { name: name, email: email, phone: phone, emvalue: emvalue, message: message },
-          type: "POST",
-          success: function (data) {
-            $("#mail-status").html(data);
-            $('#contactform input').each(function () { $(this).val('') });
-            $('#contactform textarea').each(function () { $(this).val('') });
-            setTimeout(() => {
-              $("#mail-status").html('');
-            }, 8000);
-          },
-          error: function () { }
-        });
-      }
-    }
-    function validateContact() {
-      $("#mail-status").html('');
-      var valid = true;
-      $(".error").html('');
-      if (!$("#email").val()) {
-        $("#email-error").html("Please enter email ID");
-        valid = false;
-      }
-      if (!$("#email").val().match(/^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/)) {
-        $("#email-error").html("Please enter valid email ID");
-        valid = false;
-      }
-      if (!$("#name").val().match(/^[a-zA-Z]+$/)) {
-        $("#name-error").html("Please enter valid Business name");
-        valid = false;
-      }
-      if (!$("#name").val()) {
-        $("#name-error").html("Please enter Business name");
-        valid = false;
-      }
-      if (!$("#emvalue").val()) {
-        $("#emvalue-error").html("Please enter Estimated Monthly Volume");
-        valid = false;
-      }
-      if (!$("#message").val()) {
-        $("#message-error").html("Please Enter Use case");
-        valid = false;
-      }
-      if (!$("#phone").val()) {
-        $("#phone-error").html("Please enter phone");
-        valid = false;
-      }
-      if (!$("#phone").val().match(/^(\+\d{1,3}[- ]?)?\d{10}$/)) {
-        $("#phone-error").html("Please enter valid phone no");
-        valid = false;
-      }
-      return valid;
-    }
   </script>
 </body>
 

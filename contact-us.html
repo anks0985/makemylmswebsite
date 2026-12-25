@@ -129,56 +129,42 @@
   <section class="innerpageupside contactus">
     <div class="container text-center">
 
-      <form id="demo-form" method="post"
-        action="/formResponse"
-        class="joinformwraper">
+      <form class="joinformwraper" id="enquiry-form" novalidate>
         <div class="contactform" id="contactform">
           <div class="text-wrap">
-            <input type="email" name="entry.2108163751" id="email" class="inputText" required />
+            <input type="email" name="email" id="email" class="inputText" required />
             <span class="floating-label">Email<small>*</small></span>
             <span class="error" id="email-error"></span>
           </div>
           <div class="row">
             <div class="col-sm-6">
               <div class="text-wrap">
-                <input type="text" name="entry.983469750" id="fname" class="inputText" required />
+                <input type="text" name="First name" id="fname" class="inputText" required />
                 <span class="floating-label">First Name<small>*</small></span>
                 <span class="error" id="fname-error"></span>
               </div>
             </div>
             <div class="col-sm-6">
               <div class="text-wrap">
-                <input type="text" name="entry.6958015" id="lname" class="inputText" />
+                <input type="text" name="Last name" id="lname" class="inputText" />
                 <span class="floating-label">Last Name</span>
                 <span class="error" id="lname-error"></span>
               </div>
             </div>
           </div>
           <div class="text-wrap">
-            <input type="text" name="entry.1422307155" id="industry" class="inputText" />
+            <input type="text" name="Business name" id="industry" class="inputText" />
             <span class="floating-label">Business Name</span>
             <span class="error" id="industry-error"></span>
           </div>
           <div class="text-wrap">
-            <input type="number" name="entry.1368218334" minlength="7" id="phone" class="inputText" />
+            <input type="text" name="Phone" id="phone" class="inputText" />
             <span class="floating-label">Phone</span>
             <span class="error" id="phone-error"></span>
           </div>
+          <div class="h-captcha" data-sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"></div>
           <p id="mail-status" class="mt-0"></p>
-          <button id="demo-button" name="submit" style="display: none;">Let's Connect!</button>
-          <button class="g-recaptcha" data-sitekey="6LcrwAwrAAAAAIeLzAdVMYZSDaxxHEFQIkCWnA-K" data-callback='onSubmit'
-            data-action='submit' style="text-transform: none;">Let's Connect!</button>
-          <script src="https://www.google.com/recaptcha/api.js"></script>
-          <script>
-            function onSubmit(token) {
-              document.getElementById("demo-button").click();
-            }
-          </script>
-          <style>
-            .grecaptcha-badge {
-              display: none !important;
-            }
-          </style>
+          <button type="submit" style="text-transform: none;">Let's Connect!</button>
         </div>
         <img src="assets/images/join-person.png" class="joinper" alt="">
       </form>
@@ -271,6 +257,8 @@
   <script type="text/javascript" src="assets/js/jquery.mCustomScrollbar.js"></script>
   <script type="text/javascript" src="assets/js/wow.min.js"></script>
   <script type="text/javascript" src="assets/js/common.js"></script>
+  <script type="text/javascript" src="assets/js/enquiry-form.js"></script>
+  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
   <script>
     $(document).ready(function () {
       $(".scrollpart").mCustomScrollbar({
