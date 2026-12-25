@@ -67,6 +67,7 @@
 }
   </script>
   <link rel="icon" type="image/png" href="/assets/images/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
   <link rel="stylesheet" href="/assets/css/animate.css">
@@ -83,6 +84,15 @@
     .bbody time { font-size: 14px; color: #666; }
     .bbody strong { font-size: 20px; line-height: 1.35; color: #2b215f; margin: 6px 0 10px; }
     .bbody em { font-style: normal; font-weight: 600; color: #2b215f; text-decoration: underline; margin-top: auto; padding-top: 16px; }
+    .bcard.soon { border-style: dashed; border-color: #d9cfe8; cursor: default; }
+    .bcard.soon:hover { box-shadow: none; transform: none; }
+    .sthumb { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; padding-left: 7%; aspect-ratio: 1536 / 806; overflow: hidden; background: linear-gradient(160deg, #fbf3ea 0%, #f6e4d2 100%); }
+    .sthumb b { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1; color: #2b215f; }
+    .spill { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: #e8590c; border-radius: 20px; padding: 5px 12px; }
+    .sthumb i { position: absolute; display: block; border-radius: 6px; background: rgba(43, 33, 95, .08); }
+    .sthumb i:nth-of-type(1) { width: 28%; height: 11%; right: 7%; bottom: 16%; background: rgba(43, 33, 95, .85); }
+    .sthumb i:nth-of-type(2) { width: 22%; height: 11%; right: 10%; bottom: 29%; background: rgba(214, 190, 160, .8); }
+    .sthumb i:nth-of-type(3) { width: 16%; height: 11%; right: 13%; bottom: 42%; background: rgba(232, 89, 12, .35); border: 2px dashed #e8590c; }
     @media (max-width: 991px) { .bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .blist { padding-top: 130px; } }
     @media (max-width: 700px) { .bgrid { grid-template-columns: minmax(0, 1fr); } .blist { padding-top: 105px; } .blist h1 { font-size: 30px; } .blist .lead { font-size: 17px; } }
     @media (prefers-reduced-motion: reduce) { .bcard { transition: none; } }
@@ -155,6 +165,13 @@
       <h1>Blogs/Articles</h1>
       <p class="lead">Practical articles by <a href="/ankit-garg.html">Ankit Garg</a> on learning, teaching, education technology and AI.</p>
       <div class="bgrid">
+        <div class="bcard soon" aria-label="Next blog coming soon">
+          <span class="sthumb"><span class="spill">Next blog</span><b>Coming soon</b><i></i><i></i><i></i></span>
+          <span class="bbody">
+            <strong>Next blog coming soon</strong>
+            <span>A new article on learning, teaching, EdTech and AI is on its way. Check back shortly.</span>
+          </span>
+        </div>
         <a class="bcard" href="/blogs/ai-and-jobs-time-to-hurry.html">
           <img src="/assets/images/ai-and-jobs-time-to-hurry.jpg" alt="An alarm clock with orange hands standing on rising steps." width="1536" height="806">
           <span class="bbody">
